@@ -1082,3 +1082,6 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .adm-total b { color: var(--accent-dark); font-size: 15px; margin-inline-start: auto; }
 .adm-tag { font-size: 11px; padding: 2px 8px; border-radius: 8px; background: var(--lilac); color: var(--accent-dark); }
 .adm-user { display: flex; gap: 12px; align-items: flex-start; }
+.bnav { transition: transform .35s cubic-bezier(.2,.8,.3,1), opacity .3s; }
+.bnav.bnav-hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
+@media (min-width: 900px) { .bnav.bnav-hide { transform: translate(-50%, 140%); } }

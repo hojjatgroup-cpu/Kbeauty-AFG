@@ -1,5 +1,6 @@
 "use client";
 import Link from "next/link";
+import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { useLang } from "./LangProvider";
 import { useWishlist } from "@/lib/wishlist";
@@ -40,6 +41,15 @@ export default function BottomNav() {
   const { lang } = useLang();
   const { list } = useWishlist();
   const l = L[lang] || L.fa;
+  const isHome = path === "/";
+  const [shown, setShown] = useState(!isHome);
+  useEffect(() => {
+    if (!isHome) { setShown(true); return; }
+    const on = () => setShown(window.scrollY > 120);
+    on();
+    window.addEventListener("scroll", on, { passive: true });
+    return () => window.removeEventListener("scroll", on);
+  }, [isHome]);
   const items = [
     ["home", "/"],
     ["cat", "/categories/"],
@@ -49,7 +59,7 @@ export default function BottomNav() {
   ];
   const active = (href) => (href === "/" ? path === "/" : path.startsWith(href.replace(/\/$/, "")));
   return (
-    <nav className="bnav" aria-label="menu">
+    <nav className={`bnav ${shown ? "" : "bnav-hide"}`} aria-label="menu" aria-hidden={!shown}>
       {items.map(([k, href]) => (
         <Link key={k} href={href} className={`bnav-i ${active(href) ? "on" : ""}`}>
           <span className="bnav-ic">
