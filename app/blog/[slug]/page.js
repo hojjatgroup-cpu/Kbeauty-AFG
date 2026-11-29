@@ -17,7 +17,7 @@ export async function generateMetadata({ params }) {
     description: p.excerpt.fa,
     keywords: p.keywords,
     alternates: { canonical: `${SITE}/blog/${p.slug}/` },
-    openGraph: { title, description: p.excerpt.fa, type: "article", publishedTime: p.date, images: [{ url: `${SITE}${p.cover}`, width: 1600, height: 900 }], locale: "fa_AF" },
+    openGraph: { title, description: p.excerpt.fa, type: "article", publishedTime: p.date, images: [`${SITE}${p.cover}`], locale: "fa_AF" },
     twitter: { card: "summary_large_image", images: [`${SITE}${p.cover}`] },
   };
 }
