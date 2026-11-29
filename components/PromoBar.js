@@ -20,8 +20,8 @@ export default function PromoBar() {
     router.push("/shop");
   };
 
-  const item = (k) => (
-    <span className="pbar-item" key={k}>
+  const item = (i) => (
+    <span className="pbar-item" key={i}>
       <span className="pbar-spark" aria-hidden="true">✦</span>
       {t(k === "mom" ? "mom.bar" : "bar.text")}
       <b dir="ltr">{PROMO.code}</b>
