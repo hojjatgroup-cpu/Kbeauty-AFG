@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLang } from "./LangProvider";
+import { siteDate } from "@/lib/date";
 import { activePromo, promoKey, firstOrderDone, popupSeen, markPopupSeen, saveCoupon } from "@/lib/promo";
 import { num } from "@/lib/products";
 
@@ -43,10 +44,7 @@ export default function PromoPopup() {
     setTimeout(() => setCopied(false), 1800);
   };
 
-  const until = PROMO.until && new Date(`${PROMO.until}T12:00:00`).toLocaleDateString({ fa: "fa-AF", en: "en-GB", ko: "ko-KR" }[lang], {
-    day: "numeric",
-    month: "long",
-  });
+  const until = PROMO.until && siteDate(`${PROMO.until}T12:00:00+04:30`, lang);
 
   return (
     <div className="promo-back" onClick={close} role="dialog" aria-modal="true" aria-labelledby="promo-title">

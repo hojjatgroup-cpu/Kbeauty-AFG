@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const p = getProduct(slug);
   if (!p) return {};
   const title = `${p.name} ${p.brand}${p.name_en ? ` | ${p.name_en}` : ""}`;
-  const description = `${p.short} قیمت: ${p.price.toLocaleString("fa-AF")} افغانی. محصول اورجینال کره‌ای، ارسال به همهٔ ولایات افغانستان.`;
+  const description = `${p.short} قیمت: ${p.price.toLocaleString("fa-AF")} افغانی. محصول اورجینال و اصل کوریایی (کره‌ای)، ارسال به همهٔ ولایات افغانستان.`;
   return {
     title,
     description,

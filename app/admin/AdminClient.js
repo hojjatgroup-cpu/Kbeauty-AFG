@@ -2,7 +2,8 @@
 import { useEffect, useState } from "react";
 
 const KEY = "kb-admin";
-const fmt = (d) => (d ? new Date(d).toLocaleString("fa-AF", { dateStyle: "medium", timeStyle: "short" }) : "—");
+import { dariDateTime } from "@/lib/date";
+const fmt = (d) => (d ? dariDateTime(d) : "—");
 const ERR = { wrong: "رمز اشتباه است.", nopass: "رمز مدیریت هنوز در Cloudflare تنظیم نشده است.", storage: "حافظه وصل نیست.", locked: "به خاطر چند رمز اشتباه، ورود تا ۳۰ دقیقه قفل شد." };
 
 export default function AdminClient() {

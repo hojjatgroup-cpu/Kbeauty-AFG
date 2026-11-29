@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useLang } from "@/components/LangProvider";
 import SectionTitle from "@/components/SectionTitle";
+import { siteDate } from "@/lib/date";
 
 const T = {
   fa: {
@@ -197,7 +198,7 @@ export default function AccountClient() {
             ) : (
               user.orders.map((o) => (
                 <div key={o.id} className="acc-order">
-                  <b dir="ltr">{o.id}</b> · {new Date(o.date).toLocaleDateString(lang === "fa" ? "fa-AF" : lang)}
+                  <b dir="ltr">{o.id}</b> · {siteDate(o.date, lang, { year: true })}
                   <div style={{ whiteSpace: "pre-line" }}>{o.items}</div>
                   <div><b>{o.total}</b></div>
                 </div>
