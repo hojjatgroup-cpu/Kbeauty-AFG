@@ -43,7 +43,7 @@ export const metadata = {
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: site.name }],
   },
   twitter: { card: "summary_large_image", images: ["/og.jpg"] },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, "max-image-preview": "large", googleBot: { index: true, follow: true, "max-image-preview": "large" } },
 };
 
 const ORG_LD = {

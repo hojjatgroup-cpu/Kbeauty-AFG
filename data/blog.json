@@ -501,5 +501,177 @@
         }
       ]
     }
+  },
+  {
+    "slug": "winter-skincare-routine",
+    "date": "2026-11-29",
+    "cover": "/blog/winter-skincare.jpg",
+    "readMin": 6,
+    "seoTitle": {
+      "fa": "مراقبت پوست در زمستان: روتین ساده کره‌ای برای پوست خشک در سرمای کابل",
+      "en": "Winter skincare: a simple Korean routine for dry, cold weather"
+    },
+    "keywords": [
+      "مراقبت پوست در زمستان",
+      "روتین زمستانی پوست",
+      "پوست خشک در زمستان",
+      "کرم مرطوب کننده زمستان",
+      "ضدآفتاب در زمستان",
+      "محصولات کره‌ای در افغانستان",
+      "winter skincare",
+      "Korean skincare winter"
+    ],
+    "cta": {
+      "href": "/shop?type=cream",
+      "label": {
+        "fa": "دیدن کرم‌های مرطوب‌کننده",
+        "en": "Shop moisturizers",
+        "ko": "보습 크림 보기"
+      }
+    },
+    "title": {
+      "fa": "پوستت در زمستان خشک و کشیده می‌شود؟ روتین ساده کره‌ای برای سرمای کابل",
+      "en": "Does your skin feel tight in winter? A simple Korean routine for cold, dry days",
+      "ko": "겨울에 피부가 당기나요? 춥고 건조한 날을 위한 간단한 한국식 루틴"
+    },
+    "excerpt": {
+      "fa": "هوای سرد بیرون و بخاری داخل خانه، رطوبت پوست را می‌گیرد. با این ۵ قدم ساده کره‌ای، پوستت تمام زمستان نرم و راحت می‌ماند.",
+      "en": "Cold air outside and heaters inside pull moisture from your skin. These 5 simple Korean steps keep it soft and comfortable all winter.",
+      "ko": "바깥의 찬 공기와 실내 난방이 피부의 수분을 빼앗습니다. 간단한 한국식 5단계로 겨울 내내 피부를 촉촉하게 지키세요."
+    },
+    "body": {
+      "fa": [
+        {
+          "p": "زمستان که می‌رسد، خیلی‌ها حس می‌کنند پوست‌شان بعد از شستن کشیده می‌شود، پوسته می‌دهد یا دور بینی و لب‌ها قرمز می‌شود. دلیلش ساده است: هوای سرد و خشک بیرون، و گرمای بخاری و هیتر داخل خانه، هر دو رطوبت پوست را کم می‌کنند. خبر خوب این است که با چند تغییر کوچک در روتین، می‌شود پوست را تمام زمستان نرم و راحت نگه داشت."
+        },
+        {
+          "h": "۱. شوینده را ملایم کن"
+        },
+        {
+          "p": "شوینده‌های کف‌دار قوی در زمستان چربی طبیعی پوست را بیشتر می‌شویند. یک ژل شویندهٔ ملایم با pH پایین انتخاب کن و صورت را با آب ولرم بشوی، نه آب داغ. اگر پوستت خیلی خشک است، صبح‌ها فقط با آب هم کافی است."
+        },
+        {
+          "h": "۲. پوست را مرطوب نگه دار، نه فقط چرب"
+        },
+        {
+          "p": "تونر یا سرم آبرسان (مثلاً با هیالورونیک اسید) را وقتی پوست هنوز کمی نم دارد بزن. این لایه‌ها آب را به پوست می‌رسانند و پوست را برای کرم آماده می‌کنند. در روش کره‌ای چند لایهٔ سبک بهتر از یک لایهٔ سنگین جواب می‌دهد."
+        },
+        {
+          "h": "۳. کرم زمستانی کمی غنی‌تر باشد"
+        },
+        {
+          "p": "در زمستان کرمی انتخاب کن که هم آب‌رسان باشد و هم روی پوست یک لایهٔ محافظ بسازد. ترکیباتی که معمولاً برای این کار استفاده می‌شوند:"
+        },
+        {
+          "ul": [
+            "سرامیدها: برای حفظ لایهٔ محافظ پوست",
+            "پانتنول (ویتامین B5): حس آرامش و نرمی",
+            "جو دوسر (Oat) و سنتلا: برای پوست‌های حساس",
+            "هیالورونیک اسید: آب‌رسانی"
+          ]
+        },
+        {
+          "p": "پوست چرب هم در زمستان به کرم نیاز دارد؛ فقط بافت ژل‌کرم سبک‌تر را انتخاب کن."
+        },
+        {
+          "h": "۴. ضدآفتاب را کنار نگذار"
+        },
+        {
+          "p": "آفتاب زمستان هم اشعهٔ UV دارد، به‌خصوص در شهرهای مرتفع مثل کابل و جاهایی که برف نور را بازتاب می‌دهد. یک ضدآفتاب سبک و مرطوب‌کننده را آخرین مرحلهٔ روتین صبح بگذار."
+        },
+        {
+          "h": "۵. عادت‌های کوچک خانه"
+        },
+        {
+          "ul": [
+            "کنار بخاری یا هیتر یک ظرف آب بگذار تا هوای اتاق خیلی خشک نشود",
+            "آب کافی بنوش",
+            "لب‌ها را با بالم یا کمی از کرم صورت محافظت کن",
+            "حمام خیلی داغ و طولانی پوست را خشک‌تر می‌کند"
+          ]
+        },
+        {
+          "h": "روتین پیشنهادی ما"
+        },
+        {
+          "ul": [
+            "صبح: شویندهٔ ملایم ← تونر یا سرم آبرسان ← کرم ← ضدآفتاب",
+            "شب: شویندهٔ ملایم ← سرم آبرسان ← کرم غنی‌تر"
+          ]
+        },
+        {
+          "p": "اگر پوستت حساس است، هر محصول تازه را اول روی قسمت کوچکی از پوست امتحان کن. اگر قرمزی، خارش یا خشکی شدید ادامه داشت، با پزشک پوست مشورت کن."
+        },
+        {
+          "p": "نمی‌دانی کدام کرم برای نوع پوستت مناسب است؟ تست رایگان نوع پوست را در سایت بزن یا در اینستاگرام از ما بپرس؛ مشاوره رایگان است."
+        }
+      ],
+      "en": [
+        {
+          "p": "When winter comes, many people notice their skin feels tight after washing, starts flaking, or turns red around the nose and lips. The reason is simple: cold, dry air outside and heaters inside both pull moisture from the skin. The good news is that a few small changes to your routine keep skin soft and comfortable all winter."
+        },
+        {
+          "h": "1. Use a gentler cleanser"
+        },
+        {
+          "p": "Strong foaming cleansers strip more of your skin's natural oils in winter. Choose a mild, low-pH gel cleanser and wash with lukewarm water, not hot. If your skin is very dry, water alone is enough in the morning."
+        },
+        {
+          "h": "2. Hydrate, don't just add oil"
+        },
+        {
+          "p": "Apply a hydrating toner or serum (for example with hyaluronic acid) while your skin is still slightly damp. These layers bring water to the skin and prepare it for cream. In Korean skincare, a few light layers work better than one heavy one."
+        },
+        {
+          "h": "3. Choose a slightly richer cream"
+        },
+        {
+          "p": "In winter, pick a cream that both hydrates and forms a protective layer. Ingredients commonly used for this:"
+        },
+        {
+          "ul": [
+            "Ceramides: support the skin barrier",
+            "Panthenol (vitamin B5): soothing and softening",
+            "Oat and centella: for sensitive skin",
+            "Hyaluronic acid: hydration"
+          ]
+        },
+        {
+          "p": "Oily skin needs moisturizer in winter too; just choose a lighter gel-cream texture."
+        },
+        {
+          "h": "4. Don't skip sunscreen"
+        },
+        {
+          "p": "Winter sun still carries UV, especially in high-altitude cities like Kabul and where snow reflects light. Make a light, hydrating sunscreen the last step of your morning routine."
+        },
+        {
+          "h": "5. Small habits at home"
+        },
+        {
+          "ul": [
+            "Put a bowl of water near the heater so the air isn't too dry",
+            "Drink enough water",
+            "Protect your lips with balm or a little face cream",
+            "Very hot, long showers dry skin out more"
+          ]
+        },
+        {
+          "h": "Our suggested routine"
+        },
+        {
+          "ul": [
+            "Morning: gentle cleanser → hydrating toner or serum → cream → sunscreen",
+            "Night: gentle cleanser → hydrating serum → richer cream"
+          ]
+        },
+        {
+          "p": "If your skin is sensitive, patch-test every new product first. If redness, itching or severe dryness continues, see a dermatologist."
+        },
+        {
+          "p": "Not sure which cream suits your skin? Take the free skin-type quiz on our site or ask us on Instagram; advice is free."
+        }
+      ]
+    }
   }
 ]
