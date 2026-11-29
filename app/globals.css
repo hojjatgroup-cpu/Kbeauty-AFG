@@ -1085,3 +1085,6 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .bnav { transition: transform .35s cubic-bezier(.2,.8,.3,1), opacity .3s; }
 .bnav.bnav-hide { transform: translateY(140%); opacity: 0; pointer-events: none; }
 @media (min-width: 900px) { .bnav.bnav-hide { transform: translate(-50%, 140%); } }
+/* Mother's Day look */
+.pbar.pbar-mom { background: linear-gradient(90deg, #d9849b, #e9a7b5 50%, #d9849b); }
+.promo-card.promo-mom { background: linear-gradient(160deg, rgba(255,240,244,.92), rgba(255,255,255,.88)); }

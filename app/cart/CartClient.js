@@ -60,7 +60,7 @@ export default function CartClient() {
     if (!c) return;
     setCodeInput(c);
     const r = checkCoupon(c);
-    if (r.ok) setCoupon({ code: cleanCode(c), percent: r.percent });
+    if (r.ok) setCoupon({ code: cleanCode(c), percent: r.percent, first: r.firstOrderOnly });
   }, []);
 
   if (!loaded) return null;
@@ -121,7 +121,7 @@ export default function CartClient() {
   const applyCode = () => {
     const r = checkCoupon(codeInput);
     if (r.ok) {
-      setCoupon({ code: cleanCode(codeInput), percent: r.percent });
+      setCoupon({ code: cleanCode(codeInput), percent: r.percent, first: r.firstOrderOnly });
       saveCoupon(codeInput);
       setCodeMsg("");
     } else {
@@ -181,7 +181,7 @@ export default function CartClient() {
     setSending(true);
     setFailed(false);
     // first-order code: check this phone number on the server
-    if (coupon) {
+    if (coupon && coupon.first) {
       try {
         const r = await fetch("/api/coupon", {
           method: "POST",
@@ -243,9 +243,9 @@ export default function CartClient() {
       if (!res.ok || String(data.success) !== "true")
         throw new Error(res.status + " " + (data.message || raw.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160)));
       clear();
-      if (coupon) {
+      if (coupon) clearCoupon();
+      if (coupon && coupon.first) {
         markOrderDone();
-        clearCoupon();
         fetch("/api/coupon", {
           method: "POST",
           headers: { "Content-Type": "application/json" },

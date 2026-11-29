@@ -44,10 +44,20 @@
   ],
   "bannerSeconds": 4.5,
   "orderEmail": "abbashojjat25@gmail.com",
-  "promo": {
-    "code": "KBEAUTY10",
-    "percent": 10,
-    "until": "2026-11-28",
-    "firstOrderOnly": true
-  }
+  "promos": [
+    {
+      "id": "mother",
+      "code": "MOTHERDAY",
+      "percent": 10,
+      "from": "2026-11-29",
+      "until": "2026-12-02",
+      "firstOrderOnly": false
+    },
+    {
+      "id": "first",
+      "code": "KBEAUTY10",
+      "percent": 10,
+      "firstOrderOnly": true
+    }
+  ]
 }
