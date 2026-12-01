@@ -1,6 +1,6 @@
-import BrandHome from "./BrandHome";
+import HomeClient from "./HomeClient";
 
-// previous design: import HomeClient from "./HomeClient";
+// brand-style trial kept in BrandHome.js
 export default function Home() {
-  return <BrandHome />;
+  return <HomeClient />;
 }

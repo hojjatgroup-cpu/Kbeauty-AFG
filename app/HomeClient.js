@@ -7,7 +7,7 @@ import SectionTitle from "@/components/SectionTitle";
 import HeroVideo from "@/components/HeroVideo";
 import Icon from "@/components/Icons";
 import BrandCarousel from "@/components/BrandCarousel";
-import BestSlider from "@/components/BestSlider";
+import FeatureBanner from "@/components/FeatureBanner";
 import Wheel from "@/components/Wheel";
 import Reviews from "@/components/Reviews";
 import PostCard from "@/components/PostCard";
@@ -68,7 +68,7 @@ export default function HomeClient() {
   const bestsellers = getBestsellers();
 
   return (
-    <>
+    <div className="home-cream">
       <section className={`hero hero-video ${go ? "go" : ""}`}>
         <HeroVideo onPlaying={onVideo} />
         <div className="container hero-content">
@@ -128,9 +128,9 @@ export default function HomeClient() {
         </div>
       </section>
 
-      <section className="section section-show">
+      <section className="section section-fbn">
         <div className="container">
-          <BestSlider products={bestsellers} dir={dir} title={t("home.best")} />
+          <FeatureBanner products={bestsellers} />
           <div className="center-row">
             <Link href="/shop" className="link-line">
               {t("home.all")}
@@ -214,6 +214,6 @@ export default function HomeClient() {
           </Link>
         </div>
       </section>
-    </>
+    </div>
   );
 }
