@@ -1099,4 +1099,3 @@ body { background: linear-gradient(180deg, #8fd0d8 0%, #5cb4c0 45%, #3f99a6 100%
     radial-gradient(45vmax 30vmax at 90% 85%, rgba(255,255,255,.25), transparent 65%);
 }
 .header { background: rgba(255,255,255,.22) !important; border-bottom: 1px solid rgba(255,255,255,.5); }
-.hero::before, .hero::after { opacity: 0; }
