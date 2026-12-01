@@ -1089,13 +1089,3 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .pbar.pbar-mom { background: linear-gradient(90deg, #d9849b, #e9a7b5 50%, #d9849b); }
 .promo-card.promo-mom { background: linear-gradient(160deg, rgba(255,240,244,.92), rgba(255,255,255,.88)); }
 
-/* ---- teal background (approved 1 Dec) ---- */
-:root { --muted: #2f5c62; --line: rgba(255,255,255,.45); }
-body { background: linear-gradient(180deg, #8fd0d8 0%, #5cb4c0 45%, #3f99a6 100%) fixed; background-color: #5cb4c0; color: #0f2f33; }
-.bg-blobs {
-  background:
-    radial-gradient(45vmax 35vmax at 100% 0%, rgba(255,255,255,.40), transparent 65%),
-    radial-gradient(40vmax 30vmax at 0% 45%, rgba(205,240,244,.55), transparent 65%),
-    radial-gradient(45vmax 30vmax at 90% 85%, rgba(255,255,255,.25), transparent 65%);
-}
-.header { background: rgba(255,255,255,.22) !important; border-bottom: 1px solid rgba(255,255,255,.5); }
