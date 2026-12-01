@@ -1,5 +1,6 @@
-import HomeClient from "./HomeClient";
+import BrandHome from "./BrandHome";
 
+// previous design: import HomeClient from "./HomeClient";
 export default function Home() {
-  return <HomeClient />;
+  return <BrandHome />;
 }
