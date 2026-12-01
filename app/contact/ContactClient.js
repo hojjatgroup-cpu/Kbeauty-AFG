@@ -64,7 +64,7 @@ export default function ContactClient() {
         <h3>{c.mail}</h3>
         <p dir="ltr" style={{ marginBottom: 12 }}>{site.email}</p>
         <div className="hero-actions">
-          <a className="btn btn-ink" href={`mailto:${site.email}`}>
+          <a className="btn btn-ink" href={`mailto:${site.email}?subject=${encodeURIComponent("K Beauty AFG")}`}>
             {c.send}
           </a>
         </div>

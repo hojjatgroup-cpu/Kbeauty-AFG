@@ -1168,3 +1168,30 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .fbn-dots button.on { width: 20px; background: #16302f; }
 @keyframes fbn-in { from { opacity: 0; transform: translateY(6px); } }
 @media (min-width: 700px) { .fbn-text h3 { font-size: 18px; } .fbn-text p { font-size: 13.5px; -webkit-line-clamp: 3; } }
+
+/* ---- Customer quotes ---- */
+.rq { text-align: center; padding: 30px 0 10px; }
+.rq-eye { display: block; font-size: 11.5px; letter-spacing: 2px; color: #7d8f8e; }
+.rq-title { font-size: 24px; font-weight: 200; margin: 4px 0 6px; color: #16302f; }
+.rq-stars { color: #c9a46a; font-size: 13px; letter-spacing: 3px; }
+.rq-stars span { color: #7d8f8e; letter-spacing: 0; font-size: 12px; margin-inline-start: 6px; }
+.rq-stage { max-width: 360px; margin: 20px auto 0; padding: 0 4px; touch-action: pan-y; }
+.rq-card { position: relative; margin: 0; background: #fff; border-radius: 8px; padding: 26px 20px 16px; text-align: start; box-shadow: 0 14px 34px -24px rgba(22,48,47,.45); animation: fbn-in .5s ease both; }
+.rq-mark { position: absolute; top: 4px; inset-inline-end: 16px; font-size: 64px; line-height: 1; color: #e6dfd2; font-family: Georgia, serif; }
+.rq-card blockquote { margin: 0; font-size: 16px; font-weight: 200; line-height: 2; color: #16302f; min-height: 96px; position: relative; }
+.rq-who { display: flex; align-items: center; gap: 10px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #eee7dc; font-size: 13px; }
+.rq-ava { width: 42px; height: 42px; flex: 0 0 42px; padding: 0; border: 0; border-radius: 50%; overflow: hidden; cursor: pointer; background: #f3efe8; }
+.rq-ava img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.rq-badge { margin-inline-start: auto; font-style: normal; font-size: 10.5px; color: #2f8794; background: #e6f2f2; border-radius: 99px; padding: 2px 9px; white-space: nowrap; }
+.rq-see { display: inline-block; margin-top: 10px; padding: 0 0 1px; border: 0; border-bottom: 1px solid #16302f; background: none; font: inherit; font-size: 12px; color: #16302f; cursor: pointer; }
+.rq-dots { display: flex; justify-content: center; gap: 6px; margin-top: 14px; }
+.rq-dots button { width: 6px; height: 6px; padding: 0; border: 0; border-radius: 9px; background: rgba(22,48,47,.2); cursor: pointer; transition: width .3s; }
+.rq-dots button.on { width: 20px; background: #16302f; }
+.rq-thumbs { display: flex; justify-content: center; gap: 8px; margin-top: 16px; }
+.rq-thumbs button { width: 52px; height: 68px; padding: 0; border: 2px solid #fff; border-radius: 5px; overflow: hidden; cursor: pointer; box-shadow: 0 4px 12px -6px rgba(0,0,0,.3); background: #fff; }
+.rq-thumbs button.on { border-color: #16302f; }
+.rq-thumbs img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+.rq-note { font-size: 11.5px; color: #7d8f8e; margin-top: 8px; }
+.rq-modal { position: fixed; inset: 0; z-index: 200; background: rgba(10,20,22,.78); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; }
+.rq-modal img { max-width: 100%; max-height: 78vh; border-radius: 10px; }
+.rq-close { border: 0; background: #fff; color: #16302f; border-radius: 99px; padding: 6px 16px; font: inherit; font-size: 13px; }

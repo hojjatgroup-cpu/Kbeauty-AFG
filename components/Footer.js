@@ -33,7 +33,7 @@ export default function Footer() {
             <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" />
           </svg>
         </a>
-        <a className="round-btn insta" href={`mailto:${site.email}`} aria-label="Email">
+        <a className="round-btn insta" href={`mailto:${site.email}?subject=${encodeURIComponent("K Beauty AFG")}`} aria-label="Email">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">
             <rect x="3" y="5" width="18" height="14" rx="3" />
             <path d="M4 7l8 6 8-6" />
