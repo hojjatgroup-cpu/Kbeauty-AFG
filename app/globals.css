@@ -1090,21 +1090,14 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .promo-card.promo-mom { background: linear-gradient(160deg, rgba(255,240,244,.92), rgba(255,255,255,.88)); }
 
 
-/* ---- Bestsellers on a teal card (approved 1 Dec) ---- */
+/* ---- Bestsellers: soft light-teal card ---- */
 .section-show { padding-top: 6px; }
 .show {
   margin: 0 !important; border-radius: 28px; padding: 24px 0 20px !important; overflow: hidden !important;
-  background: linear-gradient(160deg, #7cc6cf 0%, #4fa9b5 100%) !important;
-  box-shadow: 0 18px 40px -22px rgba(20,70,80,.55);
+  background: linear-gradient(170deg, #eef8f9 0%, #e1f1f3 100%) !important;
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 14px 34px -24px rgba(31,58,63,.35), inset 0 1px 0 #fff;
   -webkit-mask-image: none !important; mask-image: none !important;
 }
 .show::before { display: none !important; }
-.show-title { color: #fff !important; }
-.show-brand { color: rgba(255,255,255,.85) !important; }
-.show-name { color: #fff !important; }
-.show-price b { color: #fff !important; }
-.show-price s { color: rgba(255,255,255,.7) !important; }
-.show-disc { box-shadow: 0 18px 36px -16px rgba(15,47,51,.45), 0 0 0 6px rgba(255,255,255,.35) !important; }
-.show-btn .btn { background: #fff !important; color: var(--accent-dark) !important; border-color: #fff !important; }
-.show-dots button { background: rgba(255,255,255,.45) !important; }
-.show-dots button.on { background: #fff !important; }
+.show-disc { box-shadow: 0 16px 32px -18px rgba(31,58,63,.35), 0 0 0 6px rgba(255,255,255,.8) !important; }
