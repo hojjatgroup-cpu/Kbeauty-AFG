@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 
 // A different video on each visit (never the same one twice in a row)
-const VIDEOS = ["hero5", "hero", "hero2", "hero3", "hero4"];
+const VIDEOS = ["hero5", "hero2", "hero3"];
 function pickVideo() {
   // play the videos in turn: 1 → 2 → 3 → 4 → 1 …
   let i;

@@ -51,7 +51,8 @@
       "percent": 10,
       "from": "2026-11-29",
       "until": "2026-12-02",
-      "firstOrderOnly": false
+      "firstOrderOnly": false,
+      "hidden": true
     },
     {
       "id": "first",
