@@ -3,13 +3,14 @@
 import { useEffect, useRef, useState } from "react";
 
 // A different video on each visit (never the same one twice in a row)
-const VIDEOS = ["hero", "hero2", "hero3", "hero4"];
+const VIDEOS = ["hero5", "hero", "hero2", "hero3", "hero4"];
 function pickVideo() {
   // play the videos in turn: 1 → 2 → 3 → 4 → 1 …
   let i;
   try {
     const last = localStorage.getItem("kbeauty-hero");
-    i = last == null ? Math.floor(Math.random() * VIDEOS.length) : (Number(last) + 1) % VIDEOS.length;
+    // first visit always starts with the main video (hero5)
+    i = last == null ? 0 : (Number(last) + 1) % VIDEOS.length;
     localStorage.setItem("kbeauty-hero", String(i));
   } catch {
     i = Math.floor(Date.now() / 1000) % VIDEOS.length;
