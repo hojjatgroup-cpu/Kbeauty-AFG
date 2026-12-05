@@ -5,6 +5,7 @@ import ProductImage from "@/components/ProductImage";
 import ProductCard from "@/components/ProductCard";
 import AddToCartButton from "@/components/AddToCartButton";
 import WishButton from "@/components/WishButton";
+import ShareButtons from "@/components/ShareButtons";
 import site from "@/data/site.json";
 import SectionTitle from "@/components/SectionTitle";
 import { useLang } from "@/components/LangProvider";
@@ -63,6 +64,7 @@ export default function ProductClient({ slug }) {
             <Link href="/cart" className="btn btn-line btn-block">
               {t("cart.title")}
             </Link>
+            <ShareButtons title={product.name} />
             <a className="hint-link" href={`https://ig.me/m/${site.instagram}`} target="_blank" rel="noopener">
               {t("p.question")}
             </a>
