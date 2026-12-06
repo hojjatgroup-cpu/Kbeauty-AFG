@@ -13,7 +13,7 @@ import Reviews from "@/components/Reviews";
 import PostCard from "@/components/PostCard";
 import { getPosts } from "@/lib/blog";
 import { useLang } from "@/components/LangProvider";
-import { getAllProducts, getBestsellers, usedTypes, catPhoto } from "@/lib/products";
+import { getAllProducts, getBestsellers, getNewest, usedTypes, catPhoto } from "@/lib/products";
 import site from "@/data/site.json";
 
 
@@ -66,6 +66,7 @@ export default function HomeClient() {
   const { t, types, lang } = useLang();
   const dir = lang === "fa" ? "rtl" : "ltr";
   const bestsellers = getBestsellers();
+  const newest = getNewest(8);
 
   return (
     <div className="home-cream">
@@ -135,6 +136,19 @@ export default function HomeClient() {
             <Link href="/shop" className="link-line">
               {t("home.all")}
             </Link>
+          </div>
+        </div>
+      </section>
+
+      <section className="section" id="newest">
+        <div className="container">
+          <SectionTitle center kicker={t("home.newKicker")}>
+            {t("home.new")}
+          </SectionTitle>
+          <div className="grid">
+            {newest.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
           </div>
         </div>
       </section>
