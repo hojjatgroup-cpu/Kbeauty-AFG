@@ -145,7 +145,7 @@ export default function HomeClient() {
           <SectionTitle center kicker={t("home.newKicker")}>
             {t("home.new")}
           </SectionTitle>
-          <div className="grid">
+          <div className="hrow">
             {newest.map((p) => (
               <ProductCard key={p.slug} product={p} />
             ))}

@@ -1206,3 +1206,11 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .share-ic { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.75); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 6px 16px -10px rgba(31,58,63,.4); transition: transform .15s; }
 .share-btn:active .share-ic { transform: scale(.9); }
 .s-wa .share-ic { color: #1fa855; } .s-tg .share-ic { color: #2a9fd6; } .s-fb .share-ic { color: #1877f2; } .s-link .share-ic, .s-more .share-ic { color: var(--accent-dark); }
+
+/* New arrivals: one swipeable row of small cards */
+.hrow { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 6px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.hrow::-webkit-scrollbar { display: none; }
+.hrow > .pcard { flex: 0 0 29%; min-width: 0; scroll-snap-align: start; }
+.hrow .pcard-name { font-size: 12px; }
+.hrow .pcard-price { font-size: 12px; }
+@media (min-width: 768px) { .hrow > .pcard { flex-basis: 190px; } }
