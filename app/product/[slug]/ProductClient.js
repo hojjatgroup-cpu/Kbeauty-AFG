@@ -57,7 +57,7 @@ export default function ProductClient({ slug }) {
             </div>
             <div style={{ display: "flex", gap: 10, alignItems: "center" }}>
               <div style={{ flex: 1 }}>
-                <AddToCartButton slug={product.slug} />
+                <AddToCartButton slug={product.slug} soldOut={product.inStock === false} />
               </div>
               <WishButton slug={product.slug} big />
             </div>

@@ -74,7 +74,7 @@ export default function BestSlider({ products, title, dir = "ltr", every = 4500 
           <b>{formatPrice(p.price, lang)}</b>
         </div>
         <div className="show-btn">
-          <AddToCartButton slug={p.slug} />
+          <AddToCartButton slug={p.slug} soldOut={p.inStock === false} />
         </div>
       </div>
       <div className="show-dots">

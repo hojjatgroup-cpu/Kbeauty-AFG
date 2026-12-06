@@ -15,7 +15,11 @@ export default function ProductCard({ product }) {
       <div className="pcard-media">
         <ProductImage product={product} />
         <WishButton slug={product.slug} />
-        {off > 0 && <span className="sale-badge">{t("sale.off", { n: num(off, lang) })}</span>}
+        {product.inStock === false ? (
+          <span className="sale-badge soldout-badge">{t("p.soldout")}</span>
+        ) : (
+          off > 0 && <span className="sale-badge">{t("sale.off", { n: num(off, lang) })}</span>
+        )}
       </div>
       <div className="pcard-body">
         <div className="pcard-brand">{product.brand}</div>

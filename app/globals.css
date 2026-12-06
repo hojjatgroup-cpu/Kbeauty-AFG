@@ -405,6 +405,7 @@ main { min-height: 60vh; position: relative; z-index: 1; }
   font-size: 11px; padding: 2px 10px; border-radius: 999px;
 }
 .sale-badge.inline { position: static; }
+.soldout-badge { background: #8a8a8a; }
 .old-price { color: var(--muted); font-size: .85em; margin-inline-end: 6px; text-decoration: line-through; }
 .price-wrap { display: inline-flex; align-items: center; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 

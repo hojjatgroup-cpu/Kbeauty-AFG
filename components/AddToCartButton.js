@@ -4,10 +4,18 @@ import { useState } from "react";
 import { useCart } from "./CartProvider";
 import { useLang } from "./LangProvider";
 
-export default function AddToCartButton({ slug }) {
+export default function AddToCartButton({ slug, soldOut = false }) {
   const { add } = useCart();
   const { t } = useLang();
   const [done, setDone] = useState(false);
+
+  if (soldOut) {
+    return (
+      <button className="btn btn-ink btn-block" disabled style={{ opacity: 0.5, cursor: "not-allowed" }}>
+        {t("p.soldout")}
+      </button>
+    );
+  }
 
   return (
     <button

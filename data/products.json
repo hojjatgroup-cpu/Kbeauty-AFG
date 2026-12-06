@@ -1594,5 +1594,629 @@
     ],
     "fullIngredients": "Dimethicone, Ethylhexyl Palmitate, Paraffin, Magnesium Hydroxide, Parfum, Ozokerite, Synthetic Wax, Stearyl Alcohol, Sorbitan Stearate, Tapioca Starch, Dimethicone/Vinyl Dimethicone Crosspolymer, Tocopherol, Silica, Butyrospermum Parkii (Shea) Butter, Kojic Acid, Curcuma Longa (Turmeric) Root Extract, Ascorbyl Tetraisopalmitate, Niacinamide, Panthenol, Ceramide NP, Vanilla Planifolia Fruit Oil, Pistacia Vera Seed Oil, Centella Asiatica Extract, Portulaca Oleracea Extract, Hexyl Cinnamal, Coumarin, Vanillin, Citral, Terpineol",
     "fullIngredients_en": "Dimethicone, Ethylhexyl Palmitate, Paraffin, Magnesium Hydroxide, Parfum, Ozokerite, Synthetic Wax, Stearyl Alcohol, Sorbitan Stearate, Tapioca Starch, Dimethicone/Vinyl Dimethicone Crosspolymer, Tocopherol, Silica, Butyrospermum Parkii (Shea) Butter, Kojic Acid, Curcuma Longa (Turmeric) Root Extract, Ascorbyl Tetraisopalmitate, Niacinamide, Panthenol, Ceramide NP, Vanilla Planifolia Fruit Oil, Pistacia Vera Seed Oil, Centella Asiatica Extract, Portulaca Oleracea Extract, Hexyl Cinnamal, Coumarin, Vanillin, Citral, Terpineol"
+  },
+  {
+    "slug": "dr-althea-green-tea-fresh-sunscreen",
+    "name": "ضدآفتاب چای سبز فرش داکتر آلتیا SPF50+",
+    "name_en": "Green Tea Fresh Sunscreen SPF50+ PA++++",
+    "name_ko": "닥터알떼 그린티 프레쉬 선크림 SPF50+",
+    "brand": "Dr.Althea",
+    "brand_fa": "داکتر آلتیا",
+    "type": "sunscreen",
+    "skin": [
+      "oily",
+      "combination",
+      "sensitive",
+      "dry"
+    ],
+    "price": 1240,
+    "size": "45 ml",
+    "bestseller": true,
+    "short": "ضدآفتاب سبک و تازه با چای سبز و سنتلا، بدون سفیدک.",
+    "short_en": "Light, fresh green tea & centella sunscreen with no white cast.",
+    "short_ko": "그린티와 병풀의 산뜻한 데일리 선크림.",
+    "about": "ضدآفتاب چای سبز فرش داکتر آلتیا یک ضدآفتاب شیمیایی سبک با SPF50+ و PA++++ است که از پوست در برابر اشعهٔ UVA و UVB محافظت می‌کند. آب برگ چای سبز، ۷ نوع عصارهٔ سنتلا و نیاسینامید به پوست حس آرامش و رطوبت می‌دهند. بافتش آبکی و تازه است، زود جذب می‌شود و سفیدک به جا نمی‌گذارد؛ برای همهٔ انواع پوست، به‌خصوص پوست چرب و حساس مناسب است.",
+    "about_en": "Dr.Althea Green Tea Fresh Sunscreen is a lightweight chemical sunscreen with SPF50+ and PA++++ that protects against UVA and UVB. Green tea leaf water, 7 types of centella and niacinamide leave skin feeling calm and hydrated. The fresh, watery texture absorbs fast with no white cast — suitable for all skin types, especially oily and sensitive skin.",
+    "about_ko": "닥터알떼 그린티 프레쉬 선크림은 SPF50+ PA++++의 가벼운 유기자차 선크림으로 UVA와 UVB로부터 피부를 보호합니다. 녹차수, 7가지 병풀 성분, 나이아신아마이드가 피부를 편안하고 촉촉하게 가꿔 줍니다. 백탁 없이 빠르게 흡수되어 모든 피부, 특히 지성·민감성 피부에 좋습니다.",
+    "benefits": [
+      "محافظت بالا در برابر آفتاب با SPF50+ و PA++++.",
+      "بافت سبک و آبکی، زود جذب می‌شود و سفیدک نمی‌گذارد.",
+      "چای سبز و سنتلا به پوست حس آرامش و طراوت می‌دهند."
+    ],
+    "benefits_en": [
+      "High sun protection with SPF50+ and PA++++.",
+      "Light, watery texture that absorbs fast with no white cast.",
+      "Green tea and centella leave skin feeling calm and fresh."
+    ],
+    "benefits_ko": [
+      "SPF50+ PA++++ 강력한 자외선 차단.",
+      "가볍고 산뜻하며 백탁이 없습니다.",
+      "녹차와 병풀이 피부를 편안하게."
+    ],
+    "keyIngredients": [
+      {
+        "name": "آب برگ چای سبز",
+        "desc": "طراوت و آرامش پوست",
+        "name_en": "Camellia Sinensis Leaf Water",
+        "desc_en": "Freshness and comfort",
+        "name_ko": "녹차수",
+        "desc_ko": "산뜻함과 진정"
+      },
+      {
+        "name": "۷ نوع عصارهٔ سنتلا",
+        "desc": "حس آرامش به پوست حساس",
+        "name_en": "7 Types of Centella Asiatica",
+        "desc_en": "Comfort for sensitive skin",
+        "name_ko": "7가지 병풀 성분",
+        "desc_ko": "민감 피부 진정"
+      },
+      {
+        "name": "نیاسینامید",
+        "desc": "پوستی یکدست‌تر به نظر",
+        "name_en": "Niacinamide",
+        "desc_en": "For a more even-looking tone",
+        "name_ko": "나이아신아마이드",
+        "desc_ko": "맑은 피부톤"
+      }
+    ],
+    "steps": [
+      "آخرین مرحلهٔ روتین صبح بزنید.",
+      "۱۵ دقیقه پیش از رفتن به آفتاب، به اندازهٔ کافی روی صورت و گردن پخش کنید.",
+      "هر ۲ تا ۳ ساعت تجدید کنید."
+    ],
+    "steps_en": [
+      "Apply as the last step of your morning routine.",
+      "Spread a generous amount over face and neck 15 minutes before sun exposure.",
+      "Reapply every 2–3 hours."
+    ],
+    "steps_ko": [
+      "아침 스킨케어 마지막 단계에 바르세요.",
+      "외출 15분 전 얼굴과 목에 충분히 바르세요.",
+      "2–3시간마다 덧발라 주세요."
+    ],
+    "keywords": [
+      "ضد آفتاب",
+      "کرم ضدآفتاب",
+      "چای سبز",
+      "گرین تی",
+      "التیا",
+      "آلتیا",
+      "داکتر التیا",
+      "دکتر آلتیا",
+      "althea"
+    ],
+    "image": "/products/dr-althea-green-tea-fresh-sunscreen.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "cerave-balancing-air-foam-cleanser",
+    "name": "شویندهٔ فومی بالانسینگ ایر فوم سراوی",
+    "name_en": "Balancing Air Foam Cleanser",
+    "name_ko": "세라비 밸런싱 에어 폼 클렌저",
+    "brand": "CeraVe",
+    "brand_fa": "سراوی",
+    "type": "cleanser",
+    "skin": [
+      "combination",
+      "oily"
+    ],
+    "price": 1390,
+    "size": "237 ml",
+    "bestseller": false,
+    "short": "فوم سبک پمپی که تمیز می‌کند و چربی اضافه را می‌گیرد، بدون خشکی.",
+    "short_en": "Light pump foam that cleanses and controls oil without dryness.",
+    "short_ko": "당김 없이 유분을 잡아주는 가벼운 폼.",
+    "about": "شویندهٔ بالانسینگ ایر فوم سراوی یک فوم سبک و آماده است که مستقیم از پمپ بیرون می‌آید. با فناوری Glycolysine پوست را تمیز می‌کند و چربی اضافه را می‌گیرد، و ۳ سرامید ضروری و آلانتوئین کمک می‌کنند پوست بعد از شستن خشک و کشیده نشود. برای پوست نرمال تا مختلط ساخته شده است.",
+    "about_en": "CeraVe Balancing Air Foam Cleanser is a light, ready-made foam straight from the pump. Its Glycolysine cleansing technology cleanses and controls oil, while 3 essential ceramides and allantoin help skin feel comfortable, not tight, after washing. Made for normal to combination skin.",
+    "about_ko": "세라비 밸런싱 에어 폼 클렌저는 펌프에서 바로 나오는 가벼운 폼입니다. 글리콜리신 기술로 유분을 잡아 깨끗하게 세안하며, 3가지 필수 세라마이드와 알란토인이 세안 후 당김 없이 편안하게 해 줍니다. 중성~복합성 피부용입니다.",
+    "benefits": [
+      "پوست را تمیز می‌کند و چربی اضافه را می‌گیرد.",
+      "۳ سرامید ضروری؛ بعد از شستن پوست کشیده نمی‌شود.",
+      "فوم آماده و سبک از پمپ، استفاده‌اش خیلی راحت است."
+    ],
+    "benefits_en": [
+      "Cleanses and controls excess oil.",
+      "3 essential ceramides — no tight feeling after washing.",
+      "Ready-made light foam from the pump, very easy to use."
+    ],
+    "benefits_ko": [
+      "깨끗하게 세안하고 유분을 잡아줍니다.",
+      "3가지 세라마이드로 당김 없이.",
+      "펌프식 폼으로 간편합니다."
+    ],
+    "keyIngredients": [
+      {
+        "name": "۳ سرامید ضروری",
+        "desc": "حس نرمی و حفظ رطوبت",
+        "name_en": "3 Essential Ceramides",
+        "desc_en": "Softness and moisture",
+        "name_ko": "3가지 필수 세라마이드",
+        "desc_ko": "보습과 장벽 케어"
+      },
+      {
+        "name": "آلانتوئین",
+        "desc": "حس آرامش پوست",
+        "name_en": "Allantoin",
+        "desc_en": "Comforting feel",
+        "name_ko": "알란토인",
+        "desc_ko": "진정"
+      },
+      {
+        "name": "فناوری Glycolysine",
+        "desc": "تمیزی و کنترل چربی",
+        "name_en": "Glycolysine Technology",
+        "desc_en": "Cleansing and oil control",
+        "name_ko": "글리콜리신 기술",
+        "desc_ko": "세정과 유분 조절"
+      }
+    ],
+    "steps": [
+      "صبح و شب روی صورت مرطوب بزنید.",
+      "به آرامی ماساژ دهید.",
+      "با آب ولرم بشویید."
+    ],
+    "steps_en": [
+      "Apply to damp face morning and night.",
+      "Massage gently.",
+      "Rinse with lukewarm water."
+    ],
+    "steps_ko": [
+      "아침저녁 젖은 얼굴에 사용하세요.",
+      "부드럽게 마사지하세요.",
+      "미온수로 헹구세요."
+    ],
+    "keywords": [
+      "سراوی",
+      "سراوه",
+      "سیراوی",
+      "cerave",
+      "شوینده",
+      "فوم",
+      "ژل شستشو",
+      "ایر فوم"
+    ],
+    "image": "/products/cerave-balancing-air-foam-cleanser.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "cerave-foaming-facial-cleanser",
+    "name": "ژل شویندهٔ فومی سراوی مناسب پوست چرب",
+    "name_en": "Foaming Facial Cleanser",
+    "name_ko": "세라비 포밍 페이셜 클렌저",
+    "brand": "CeraVe",
+    "brand_fa": "سراوی",
+    "type": "cleanser",
+    "skin": [
+      "oily",
+      "combination"
+    ],
+    "price": 1390,
+    "size": "355 ml",
+    "bestseller": false,
+    "short": "ژل‌فوم شوینده برای کنترل چربی، با سرامید و نیاسینامید.",
+    "short_en": "Oil-control gel-foam cleanser with ceramides and niacinamide.",
+    "short_ko": "세라마이드와 나이아신아마이드 유분 케어 클렌저.",
+    "about": "ژل شویندهٔ فومی سراوی برای پوست نرمال تا چرب ساخته شده است. چربی اضافه و آلودگی را می‌گیرد، و ۳ سرامید ضروری، نیاسینامید و هیالورونیک اسید کمک می‌کنند پوست بعد از شستن نرم بماند و خشک نشود.",
+    "about_en": "CeraVe Foaming Facial Cleanser is made for normal to oily skin. It removes excess oil and dirt, while 3 essential ceramides, niacinamide and hyaluronic acid help skin stay soft, not dry, after washing.",
+    "about_ko": "세라비 포밍 페이셜 클렌저는 중성~지성 피부용입니다. 과잉 유분과 노폐물을 씻어내며, 3가지 세라마이드, 나이아신아마이드, 히알루론산이 세안 후에도 피부를 부드럽게 지켜 줍니다.",
+    "benefits": [
+      "چربی اضافه و آلودگی را می‌گیرد.",
+      "بعد از شستن پوست نرم می‌ماند و خشک نمی‌شود.",
+      "حجم بزرگ و اقتصادی."
+    ],
+    "benefits_en": [
+      "Removes excess oil and dirt.",
+      "Skin stays soft, not dry, after washing.",
+      "Large, economical size."
+    ],
+    "benefits_ko": [
+      "과잉 유분과 노폐물 세정.",
+      "세안 후에도 건조하지 않습니다.",
+      "넉넉한 대용량."
+    ],
+    "keyIngredients": [
+      {
+        "name": "۳ سرامید ضروری",
+        "desc": "حس نرمی و حفظ رطوبت",
+        "name_en": "3 Essential Ceramides",
+        "desc_en": "Softness and moisture",
+        "name_ko": "3가지 필수 세라마이드",
+        "desc_ko": "보습과 장벽 케어"
+      },
+      {
+        "name": "نیاسینامید",
+        "desc": "حس آرامش و یکدستی",
+        "name_en": "Niacinamide",
+        "desc_en": "Comfort and even look",
+        "name_ko": "나이아신아마이드",
+        "desc_ko": "진정과 맑은 피부"
+      },
+      {
+        "name": "هیالورونیک اسید",
+        "desc": "رطوبت",
+        "name_en": "Hyaluronic Acid",
+        "desc_en": "Hydration",
+        "name_ko": "히알루론산",
+        "desc_ko": "수분"
+      }
+    ],
+    "steps": [
+      "صبح و شب مقدار کمی روی صورت مرطوب بزنید.",
+      "به آرامی ماساژ دهید تا کف کند.",
+      "با آب ولرم بشویید."
+    ],
+    "steps_en": [
+      "Apply a small amount to damp face morning and night.",
+      "Massage gently into a lather.",
+      "Rinse with lukewarm water."
+    ],
+    "steps_ko": [
+      "아침저녁 젖은 얼굴에 소량 사용하세요.",
+      "거품을 내며 마사지하세요.",
+      "미온수로 헹구세요."
+    ],
+    "keywords": [
+      "سراوی",
+      "سراوه",
+      "سیراوی",
+      "cerave",
+      "شوینده",
+      "فومینگ",
+      "ژل شستشو",
+      "پوست چرب"
+    ],
+    "image": "/products/cerave-foaming-facial-cleanser.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "skin1004-madagascar-centella-ampoule-foam",
+    "name": "فوم شویندهٔ سنتلا ماداگاسکار اسکین۱۰۰۴",
+    "name_en": "Madagascar Centella Ampoule Foam",
+    "name_ko": "스킨1004 마다가스카르 센텔라 앰플 폼",
+    "brand": "SKIN1004",
+    "brand_fa": "اسکین ۱۰۰۴",
+    "type": "cleanser",
+    "skin": [
+      "sensitive",
+      "dry",
+      "combination",
+      "oily"
+    ],
+    "price": 999,
+    "size": "125 ml",
+    "bestseller": false,
+    "short": "فوم ملایم و کرمی با سنتلای ماداگاسکار.",
+    "short_en": "Gentle, creamy foam with Madagascar centella.",
+    "short_ko": "마다가스카르 병풀의 순한 크림 폼.",
+    "about": "فوم شویندهٔ سنتلا ماداگاسکار اسکین۱۰۰۴ کفی نرم و کرمی دارد که پوست را به‌آرامی تمیز می‌کند. عصارهٔ سنتلا از ماداگاسکار به پوست حس آرامش می‌دهد. برای همهٔ انواع پوست، به‌خصوص پوست حساس مناسب است.",
+    "about_en": "SKIN1004 Madagascar Centella Ampoule Foam makes a soft, creamy lather that cleanses gently. Centella extract from Madagascar leaves skin feeling calm. Suitable for all skin types, especially sensitive skin.",
+    "about_ko": "스킨1004 마다가스카르 센텔라 앰플 폼은 부드럽고 쫀쫀한 거품으로 순하게 세안합니다. 마다가스카르산 병풀 추출물이 피부를 편안하게 해 줍니다. 모든 피부, 특히 민감성 피부에 좋습니다.",
+    "benefits": [
+      "کف نرم و کرمی، پوست را به‌آرامی تمیز می‌کند.",
+      "سنتلا به پوست حس آرامش می‌دهد.",
+      "بعد از شستن پوست کشیده نمی‌شود."
+    ],
+    "benefits_en": [
+      "Soft, creamy lather that cleanses gently.",
+      "Centella leaves skin feeling calm.",
+      "No tight feeling after washing."
+    ],
+    "benefits_ko": [
+      "부드러운 크림 거품으로 순한 세안.",
+      "병풀이 피부를 편안하게.",
+      "세안 후 당김 없이."
+    ],
+    "keyIngredients": [
+      {
+        "name": "عصارهٔ سنتلا آسیاتیکا (ماداگاسکار)",
+        "desc": "حس آرامش پوست",
+        "name_en": "Centella Asiatica Extract (Madagascar)",
+        "desc_en": "Calming feel",
+        "name_ko": "마다가스카르 병풀 추출물",
+        "desc_ko": "진정"
+      }
+    ],
+    "steps": [
+      "مقدار کمی را با آب کف کنید.",
+      "روی صورت مرطوب به آرامی ماساژ دهید.",
+      "با آب ولرم بشویید."
+    ],
+    "steps_en": [
+      "Lather a small amount with water.",
+      "Gently massage over damp face.",
+      "Rinse with lukewarm water."
+    ],
+    "steps_ko": [
+      "소량을 물과 함께 거품 내세요.",
+      "젖은 얼굴에 부드럽게 마사지하세요.",
+      "미온수로 헹구세요."
+    ],
+    "keywords": [
+      "اسکین",
+      "اسکین 1004",
+      "skin1004",
+      "سنتلا",
+      "سنتلا ماداگاسکار",
+      "فوم",
+      "شوینده",
+      "ژل شستشو"
+    ],
+    "image": "/products/skin1004-madagascar-centella-ampoule-foam.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "skin1004-tone-brightening-cleansing-gel-foam",
+    "name": "ژل‌فوم شویندهٔ تون برایتنینگ سنتلا اسکین۱۰۰۴",
+    "name_en": "Madagascar Centella Tone Brightening Cleansing Gel Foam",
+    "name_ko": "스킨1004 마다가스카르 센텔라 톤브라이트닝 클렌징 젤 폼",
+    "brand": "SKIN1004",
+    "brand_fa": "اسکین ۱۰۰۴",
+    "type": "cleanser",
+    "skin": [
+      "combination",
+      "oily",
+      "dry",
+      "sensitive"
+    ],
+    "price": 999,
+    "size": "125 ml",
+    "bestseller": false,
+    "short": "ژل‌فوم ملایم با سنتلا و عصارهٔ میوه برای پوستی شفاف‌تر.",
+    "short_en": "Gentle gel foam with centella and fruit extracts for a brighter look.",
+    "short_ko": "병풀과 과일 추출물의 맑은 톤 젤 폼.",
+    "about": "ژل‌فوم تون برایتنینگ اسکین۱۰۰۴ یک ژل مرطوب است که کفی ملایم می‌دهد و پوست را بدون خشک کردن تمیز می‌کند. pH آن نزدیک به pH پوست سالم است. سنتلا، مادکاسوساید و عصاره‌های میوه (AHA) لایه‌برداری ملایم می‌کنند و پوست را شفاف‌تر و یکدست‌تر نشان می‌دهند. وگن است و عطر مصنوعی ندارد.",
+    "about_en": "SKIN1004 Tone Brightening Cleansing Gel Foam is a moisturising gel that turns into a gentle foam and cleanses without stripping. Its pH is close to healthy skin. Centella, madecassoside and fruit extracts (AHA) gently exfoliate for a brighter, more even-looking complexion. Vegan and free of artificial fragrance.",
+    "about_ko": "스킨1004 톤브라이트닝 클렌징 젤 폼은 촉촉한 젤이 순한 거품으로 변해 당김 없이 세안합니다. 건강한 피부와 비슷한 pH입니다. 병풀, 마데카소사이드, 과일 추출물(AHA)이 부드럽게 각질을 케어해 맑고 고른 피부톤으로 가꿔 줍니다. 비건, 인공 향료 무첨가.",
+    "benefits": [
+      "پوست را بدون خشکی تمیز می‌کند.",
+      "لایه‌برداری ملایم با عصارهٔ میوه برای پوستی شفاف‌تر.",
+      "pH نزدیک به پوست سالم؛ وگن و بدون عطر مصنوعی."
+    ],
+    "benefits_en": [
+      "Cleanses without stripping.",
+      "Gentle fruit-extract exfoliation for a brighter look.",
+      "pH close to healthy skin; vegan, no artificial fragrance."
+    ],
+    "benefits_ko": [
+      "당김 없이 세안.",
+      "과일 추출물로 순한 각질 케어.",
+      "약산성, 비건, 인공 향료 무첨가."
+    ],
+    "keyIngredients": [
+      {
+        "name": "عصارهٔ سنتلا آسیاتیکا",
+        "desc": "حس آرامش پوست",
+        "name_en": "Centella Asiatica Extract",
+        "desc_en": "Calming feel",
+        "name_ko": "병풀 추출물",
+        "desc_ko": "진정"
+      },
+      {
+        "name": "مادکاسوساید",
+        "desc": "پوستی شفاف‌تر به نظر",
+        "name_en": "Madecassoside",
+        "desc_en": "Brighter-looking skin",
+        "name_ko": "마데카소사이드",
+        "desc_ko": "맑은 피부"
+      },
+      {
+        "name": "عصارهٔ میوه (AHA)",
+        "desc": "لایه‌برداری ملایم",
+        "name_en": "Fruit Extracts (AHA)",
+        "desc_en": "Gentle exfoliation",
+        "name_ko": "과일 추출물(AHA)",
+        "desc_ko": "순한 각질 케어"
+      }
+    ],
+    "steps": [
+      "مقدار کمی را با آب کف کنید.",
+      "روی صورت مرطوب به آرامی ماساژ دهید.",
+      "با آب ولرم بشویید."
+    ],
+    "steps_en": [
+      "Lather a small amount with water.",
+      "Gently massage over damp face.",
+      "Rinse with lukewarm water."
+    ],
+    "steps_ko": [
+      "소량을 물과 함께 거품 내세요.",
+      "젖은 얼굴에 부드럽게 마사지하세요.",
+      "미온수로 헹구세요."
+    ],
+    "keywords": [
+      "اسکین",
+      "اسکین 1004",
+      "skin1004",
+      "سنتلا",
+      "تون برایتنینگ",
+      "روشن کننده",
+      "فوم",
+      "شوینده",
+      "ژل شستشو"
+    ],
+    "image": "/products/skin1004-tone-brightening-cleansing-gel-foam.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "dr-melaxin-calcium-dark-spot-cover-eye-cream",
+    "name": "کرم دور چشم کلسیم کاور داکتر ملاکسین",
+    "name_en": "Calcium Dark Spot Cover Eye Cream",
+    "name_ko": "닥터멜락신 칼슘 다크스팟 커버 아이크림",
+    "brand": "Dr.Melaxin",
+    "brand_fa": "داکتر ملاکسین",
+    "type": "cream",
+    "skin": [
+      "dry",
+      "combination",
+      "oily",
+      "sensitive"
+    ],
+    "price": 1385,
+    "size": "15 g",
+    "bestseller": false,
+    "short": "کرم دور چشم رنگی؛ مراقبت و پوشاندن تیرگی دور چشم با هم.",
+    "short_en": "Tinted eye cream that cares for and covers under-eye darkness.",
+    "short_ko": "케어와 커버를 한 번에, 톤업 아이크림.",
+    "about": "کرم دور چشم کلسیم کاور داکتر ملاکسین یک کرم رنگی است که همزمان از پوست دور چشم مراقبت می‌کند و تیرگی آن را می‌پوشاند. با کلسیم و Rebornic (۱۰٬۰۰۰ ppm) ساخته شده و صبح‌ها یک قدم کوتاه برای چشمانی شاداب‌تر است.",
+    "about_en": "Dr.Melaxin Calcium Dark Spot Cover Eye Cream is a tinted cream that cares for the under-eye area while covering darkness. Made with calcium and Rebornic (10,000 ppm), it is a quick morning step for fresher-looking eyes.",
+    "about_ko": "닥터멜락신 칼슘 다크스팟 커버 아이크림은 눈가를 케어하면서 어두운 부분을 커버하는 톤업 크림입니다. 칼슘과 리보닉(10,000ppm)으로 아침에 간편하게 생기 있는 눈가를 연출합니다.",
+    "benefits": [
+      "تیرگی دور چشم را می‌پوشاند.",
+      "همزمان از پوست دور چشم مراقبت می‌کند.",
+      "قدم سریع صبح، به جای کانسیلر سبک."
+    ],
+    "benefits_en": [
+      "Covers under-eye darkness.",
+      "Cares for the eye area at the same time.",
+      "A quick morning step, like a light concealer."
+    ],
+    "benefits_ko": [
+      "눈가 다크서클 커버.",
+      "동시에 눈가 케어.",
+      "가벼운 컨실러처럼 간편하게."
+    ],
+    "keyIngredients": [
+      {
+        "name": "کلسیم",
+        "desc": "مراقبت از پوست نازک دور چشم",
+        "name_en": "Calcium",
+        "desc_en": "Care for delicate eye skin",
+        "name_ko": "칼슘",
+        "desc_ko": "눈가 케어"
+      },
+      {
+        "name": "Rebornic (۱۰٬۰۰۰ ppm)",
+        "desc": "ترکیب اختصاصی برند",
+        "name_en": "Rebornic (10,000 ppm)",
+        "desc_en": "The brand's signature complex",
+        "name_ko": "리보닉 10,000ppm",
+        "desc_ko": "브랜드 핵심 성분"
+      }
+    ],
+    "steps": [
+      "صبح بعد از مرطوب‌کننده، مقدار کمی دور چشم بزنید.",
+      "با ضربه‌های آرام نوک انگشت پخش کنید.",
+      "در صورت نیاز لایهٔ دوم بزنید."
+    ],
+    "steps_en": [
+      "In the morning after moisturiser, apply a small amount around the eyes.",
+      "Pat gently with fingertips to blend.",
+      "Add a second layer if needed."
+    ],
+    "steps_ko": [
+      "아침 보습 후 눈가에 소량 바르세요.",
+      "손끝으로 톡톡 두드려 펴 바르세요.",
+      "필요하면 한 번 더 덧바르세요."
+    ],
+    "keywords": [
+      "ملاکسین",
+      "ملکسین",
+      "melaxin",
+      "دور چشم",
+      "کرم دور چشم",
+      "سیاهی دور چشم",
+      "کلسیم",
+      "کانسیلر"
+    ],
+    "image": "/products/dr-melaxin-calcium-dark-spot-cover-eye-cream.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "celimax-noni-ampoule",
+    "name": "آمپول نونی سلیمکس",
+    "name_en": "Noni Ampoule (Calming + Radiance)",
+    "name_ko": "셀리맥스 노니 앰플",
+    "brand": "celimax",
+    "brand_fa": "سلیمکس",
+    "type": "serum",
+    "skin": [
+      "dry",
+      "combination",
+      "sensitive",
+      "oily"
+    ],
+    "price": 1060,
+    "size": "30 ml",
+    "bestseller": false,
+    "inStock": false,
+    "short": "آمپول سبک برای آرامش و درخشش پوست.",
+    "short_en": "Light ampoule for calm, radiant-looking skin.",
+    "short_ko": "진정과 광채를 위한 가벼운 앰플.",
+    "about": "آمپول نونی سلیمکس یک سرم سبک است که با عصارهٔ نونی (Noni-Energy™)، پانتنول و کلاژن به پوست حس آرامش، رطوبت و درخشش می‌دهد. برای همهٔ انواع پوست، به‌خصوص پوست خشک و کدر مناسب است.",
+    "about_en": "celimax Noni Ampoule is a light serum with noni extract (Noni-Energy™), panthenol and collagen that leaves skin feeling calm, hydrated and radiant. Suitable for all skin types, especially dry and dull skin.",
+    "about_ko": "셀리맥스 노니 앰플은 노니 추출물(Noni-Energy™), 판테놀, 콜라겐이 담긴 가벼운 앰플로 피부를 편안하고 촉촉하며 생기 있게 가꿔 줍니다. 모든 피부, 특히 건조하고 칙칙한 피부에 좋습니다.",
+    "benefits": [
+      "حس آرامش و رطوبت به پوست می‌دهد.",
+      "پوست درخشان‌تر به نظر می‌رسد.",
+      "بافت سبک، زود جذب می‌شود."
+    ],
+    "benefits_en": [
+      "Leaves skin feeling calm and hydrated.",
+      "For a more radiant-looking complexion.",
+      "Light texture that absorbs fast."
+    ],
+    "benefits_ko": [
+      "피부를 편안하고 촉촉하게.",
+      "생기 있는 피부로.",
+      "가볍고 빠르게 흡수."
+    ],
+    "keyIngredients": [
+      {
+        "name": "عصارهٔ نونی (Noni-Energy™)",
+        "desc": "درخشش و طراوت",
+        "name_en": "Noni Extract (Noni-Energy™)",
+        "desc_en": "Radiance and freshness",
+        "name_ko": "노니 추출물",
+        "desc_ko": "광채와 생기"
+      },
+      {
+        "name": "پانتنول",
+        "desc": "حس آرامش",
+        "name_en": "Panthenol",
+        "desc_en": "Comforting feel",
+        "name_ko": "판테놀",
+        "desc_ko": "진정"
+      },
+      {
+        "name": "کلاژن",
+        "desc": "رطوبت و نرمی",
+        "name_en": "Collagen",
+        "desc_en": "Moisture and softness",
+        "name_ko": "콜라겐",
+        "desc_ko": "보습과 탄력"
+      }
+    ],
+    "steps": [
+      "بعد از تونر چند قطره روی صورت بزنید.",
+      "با ضربه‌های آرام جذب کنید.",
+      "بعد کرم مرطوب‌کننده بزنید."
+    ],
+    "steps_en": [
+      "After toner, apply a few drops to the face.",
+      "Pat gently to absorb.",
+      "Follow with moisturiser."
+    ],
+    "steps_ko": [
+      "토너 후 몇 방울 바르세요.",
+      "톡톡 두드려 흡수시키세요.",
+      "이후 크림을 바르세요."
+    ],
+    "keywords": [
+      "سلیمکس",
+      "سلیماکس",
+      "celimax",
+      "نونی",
+      "آمپول",
+      "سرم"
+    ],
+    "image": "/products/celimax-noni-ampoule.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
   }
 ]
