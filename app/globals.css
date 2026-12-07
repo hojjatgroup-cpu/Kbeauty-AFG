@@ -1288,3 +1288,14 @@ html[dir="rtl"] .pcard-brand { text-align: right; }
 .pcard-price { font-size: 13.5px; font-weight: 700; color: #14292d; }
 .trust-item { background: rgba(255, 255, 255, .42); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 .skin-chip .skin-ico { color: #2f8794; background: rgba(92, 180, 192, .12); }
+
+/* Hero: product videos inside the glass card; tap opens the product */
+.lx-hero-video { padding: 0; }
+.lx-hero-video .lx-slide { padding: 0; display: block; }
+.lx-hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lx-vlabel { position: absolute; inset-inline: 14px; bottom: 14px; z-index: 1; display: flex; flex-direction: column; gap: 1px; padding: 10px 14px; border-radius: 16px; background: rgba(255, 255, 255, .55); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); border: 1px solid rgba(255, 255, 255, .8); color: #14292d; }
+.lx-vlabel span { font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; font-size: 9.5px; letter-spacing: .18em; text-transform: uppercase; color: #4f8f98; }
+.lx-vlabel strong { font-size: 12.5px; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lx-hero-video .lx-dots { top: 16px; bottom: auto; }
+.lx-hero-video .lx-dots button { background: #fff; opacity: .5; }
+.lx-hero-video .lx-dots button.on { opacity: 1; }

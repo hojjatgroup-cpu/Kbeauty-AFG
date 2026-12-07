@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import SkinShop from "@/components/SkinShop";
 import SectionTitle from "@/components/SectionTitle";
@@ -11,6 +11,7 @@ import Reviews from "@/components/Reviews";
 import PostCard from "@/components/PostCard";
 import { getPosts } from "@/lib/blog";
 import { useLang } from "@/components/LangProvider";
+import { pf } from "@/lib/i18n";
 import { getAllProducts, getBestsellers, getNewest, usedTypes, catPhoto } from "@/lib/products";
 
 
@@ -88,15 +89,24 @@ export default function HomeClient() {
   const bestsellers = getBestsellers().filter((p) => p.inStock !== false);
   const newest = getNewest(8);
   const slides = [
-    { k: x.s1k, t: x.s1t, p: x.s1p, c: x.s1c, href: "#newest", img: newest[0]?.image },
-    { k: x.s2k, t: x.s2t, p: x.s2p, c: x.s2c, href: "#ranking", img: bestsellers[0]?.image },
-    { k: x.s3k, t: x.s3t, p: x.s3p, c: x.s3c, href: "/skin-test", img: (bestsellers[1] || newest[1])?.image },
-  ];
+    { v: "hero5", slug: "torriden-dive-in-serum" },
+    { v: "hero2", slug: "dr-althea-345-relief-cream" },
+    { v: "hero3", slug: "skin1004-hyalu-cica-water-fit-sun-serum" },
+  ].map((x) => ({ ...x, p: getAllProducts().find((p) => p.slug === x.slug) }));
   const [slide, setSlide] = useState(0);
+  const vids = useRef([]);
   useEffect(() => {
-    const id = setInterval(() => setSlide((n) => (n + 1) % slides.length), 5500);
-    return () => clearInterval(id);
-  }, [slides.length]);
+    vids.current.forEach((el, i) => {
+      if (!el) return;
+      if (i === slide) {
+        el.currentTime = 0;
+        el.play().catch(() => {});
+      } else el.pause();
+    });
+    // fallback in case a video never fires "ended"
+    const id = setTimeout(() => setSlide((n) => (n + 1) % slides.length), 15000);
+    return () => clearTimeout(id);
+  }, [slide, slides.length]);
   const [tab, setTab] = useState("all");
   const typeList = Object.entries(usedTypes(types));
   const ranked = all
@@ -119,15 +129,31 @@ export default function HomeClient() {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={x.search} aria-label={x.search} />
         </form>
 
-        <section className="lx-hero glass-lux" aria-roledescription="carousel">
-          {slides.map((s, i) => (
-            <div key={i} className={`lx-slide ${i === slide ? "on" : ""}`} aria-hidden={i !== slide}>
-              <span className="lx-en">{s.k}</span>
-              <h1 className="lx-h1">{s.t}</h1>
-              <p>{s.p}</p>
-              <Link href={s.href} className="lx-btn" tabIndex={i === slide ? 0 : -1}>{s.c}</Link>
-              {s.img && <img className="lx-hero-img" src={s.img} alt="" width="300" height="300" />}
-            </div>
+        <section className="lx-hero lx-hero-video glass-lux" aria-roledescription="carousel">
+          {slides.map((sl, i) => (
+            <Link
+              key={sl.v}
+              href={`/product/${sl.slug}`}
+              className={`lx-slide ${i === slide ? "on" : ""}`}
+              aria-hidden={i !== slide}
+              tabIndex={i === slide ? 0 : -1}
+            >
+              <video
+                ref={(el) => (vids.current[i] = el)}
+                src={`/video/${sl.v}.mp4`}
+                poster={`/video/${sl.v}-poster.jpg`}
+                muted
+                playsInline
+                preload={i === 0 ? "auto" : "metadata"}
+                onEnded={() => setSlide((n) => (n + 1) % slides.length)}
+              />
+              {sl.p && (
+                <span className="lx-vlabel">
+                  <span>{sl.p.brand}</span>
+                  <strong>{pf(sl.p, "name", lang)}</strong>
+                </span>
+              )}
+            </Link>
           ))}
           <div className="lx-dots">
             {slides.map((_, i) => (
