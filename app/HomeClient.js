@@ -92,6 +92,7 @@ export default function HomeClient() {
     { v: "hero5", slug: "torriden-dive-in-serum" },
     { v: "hero2", slug: "dr-althea-345-relief-cream" },
     { v: "hero3", slug: "skin1004-hyalu-cica-water-fit-sun-serum" },
+    { v: "hero6", href: "/categories", en: "K-Beauty", label: { fa: "مراقبت پوست به سبک کره‌ای", en: "Korean-style skincare", ko: "한국식 스킨케어" } },
   ].map((x) => ({ ...x, p: getAllProducts().find((p) => p.slug === x.slug) }));
   const [slide, setSlide] = useState(0);
   const vids = useRef([]);
@@ -133,7 +134,7 @@ export default function HomeClient() {
           {slides.map((sl, i) => (
             <Link
               key={sl.v}
-              href={`/product/${sl.slug}`}
+              href={sl.href || `/product/${sl.slug}`}
               className={`lx-slide ${i === slide ? "on" : ""}`}
               aria-hidden={i !== slide}
               tabIndex={i === slide ? 0 : -1}
@@ -144,9 +145,15 @@ export default function HomeClient() {
                 poster={`/video/${sl.v}-poster.jpg`}
                 muted
                 playsInline
-                preload={i === 0 ? "auto" : "metadata"}
+                preload={i === slide || i === (slide + 1) % slides.length ? "auto" : "none"}
                 onEnded={() => setSlide((n) => (n + 1) % slides.length)}
               />
+              {sl.label && (
+                <span className="lx-vlabel">
+                  <span>{sl.en}</span>
+                  <strong>{sl.label[lang] || sl.label.fa}</strong>
+                </span>
+              )}
               {sl.p && (
                 <span className="lx-vlabel">
                   <span>{sl.p.brand}</span>
