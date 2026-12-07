@@ -250,18 +250,6 @@ export default function HomeClient() {
         </div>
       </section>
 
-      <section className="section">
-        <div className="container">
-          <div className="soft-banner">
-            <span className="kicker">{t("home.testKicker")}</span>
-            <h2>{t("home.test")}</h2>
-            <p>{t("home.testSub")}</p>
-            <Link href="/skin-test" className="btn btn-ink">
-              {t("home.testCta")}
-            </Link>
-          </div>
-        </div>
-      </section>
 
       <section className="section">
         <div className="container">
