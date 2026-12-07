@@ -1,5 +1,5 @@
 :root {
-  --bg: #eaf6f7;
+  --bg: #eef3f2;
   --ink: #1f3a3f;
   --muted: #6f8a8e;
   --accent: #5CB4C0;
@@ -39,11 +39,11 @@ main { min-height: 60vh; position: relative; z-index: 1; }
 }
 .bg-blobs::before {
   width: 110vmax; height: 110vmax; max-width: 900px; max-height: 900px; top: -45vmax; left: -35vmax;
-  background: #bfe6ea; animation: blobA 22s ease-in-out infinite alternate;
+  background: rgba(92, 180, 192, 0.32); animation: blobA 22s ease-in-out infinite alternate;
 }
 .bg-blobs::after {
   width: 80vmax; height: 80vmax; max-width: 640px; max-height: 640px; top: 30vh; right: -40vmax;
-  background: #f3e6f6; animation: blobB 26s ease-in-out infinite alternate;
+  background: rgba(92, 180, 192, 0.16); animation: blobB 26s ease-in-out infinite alternate;
 }
 @keyframes blobA { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(12vw, 8vh) scale(1.08); } 100% { transform: translate(-6vw, 18vh) scale(0.95); } }
 @keyframes blobB { 0% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-14vw, -10vh) scale(1.1); } 100% { transform: translate(-4vw, 20vh) scale(0.92); } }
@@ -1232,3 +1232,59 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .skin-chip .skin-ico { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e8f5f7; font-size: 18px; }
 .skin-chip strong { flex: 1; font-weight: 500; white-space: nowrap; }
 .skin-chip small { color: #5CB4C0; font-size: 12px; }
+
+/* ===== Luxury glass theme (Dec 2026) ===== */
+body { background: linear-gradient(170deg, #e9f1f1 0%, #f4f2ef 45%, #e5eeee 100%) fixed; color: #14292d; }
+.glass-lux {
+  background: rgba(255, 255, 255, 0.42);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3); backdrop-filter: blur(22px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 10px 30px rgba(20, 60, 66, 0.06);
+}
+.lx-en { display: block; font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: #4f8f98; direction: ltr; text-align: start; }
+html[dir="rtl"] .lx-en { text-align: right; }
+.lx-home { padding-top: 6px; }
+.lx-search { display: flex; align-items: center; gap: 10px; border-radius: 999px; padding: 4px 18px; color: #6a8488; }
+.lx-search input { flex: 1; border: 0; background: transparent; outline: 0; padding: 10px 0; font-size: 13px; color: #14292d; }
+.lx-hero { position: relative; margin-top: 16px; border-radius: 28px; min-height: 300px; overflow: hidden; }
+.lx-slide { position: absolute; inset: 0; padding: 26px 22px 22px; opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.lx-slide.on { opacity: 1; pointer-events: auto; }
+.lx-h1 { font-size: 28px; line-height: 1.4; font-weight: 700; margin-top: 10px; max-width: 62%; }
+.lx-slide p { font-size: 12.5px; color: #4a6468; margin-top: 8px; max-width: 55%; line-height: 1.9; }
+.lx-btn { display: inline-block; margin-top: 20px; background: #14292d; color: #fff; border-radius: 999px; padding: 10px 22px; font-size: 13px; }
+.lx-hero-img { position: absolute; inset-inline-end: 18px; bottom: 46px; width: 132px; height: 132px; border-radius: 50%; object-fit: cover; background: #fff; border: 6px solid rgba(255, 255, 255, .7); transform: scale(.94); transition: transform 1.2s ease; }
+.lx-slide.on .lx-hero-img { transform: scale(1); }
+html[dir="rtl"] .lx-hero-img { inset-inline-end: auto; left: 18px; }
+.lx-dots { position: absolute; bottom: 18px; inset-inline-start: 22px; display: flex; gap: 5px; z-index: 2; }
+.lx-dots button { width: 8px; height: 2px; border: 0; padding: 0; background: #14292d; opacity: .25; transition: all .4s; }
+.lx-dots button.on { width: 20px; opacity: 1; }
+@media (min-width: 700px) { .lx-hero { min-height: 360px; } .lx-h1 { font-size: 38px; } .lx-hero-img { width: 230px; height: 230px; } }
+.lx-cats { display: flex; justify-content: space-between; gap: 8px; margin-top: 22px; overflow-x: auto; scrollbar-width: none; }
+.lx-cats::-webkit-scrollbar { display: none; }
+.lx-cats a { flex: 0 0 auto; min-width: 60px; text-align: center; font-size: 11.5px; }
+.lx-cat-ring { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 50%; margin: 0 auto 6px; overflow: hidden; background: #fff !important; }
+.lx-cat-ring img { width: 46px; height: 46px; object-fit: contain; border-radius: 0; }
+.lx-sec { margin-top: 34px; }
+.lx-head { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 14px; }
+.lx-head h2 { font-size: 19px; font-weight: 700; margin-top: 3px; }
+.lx-see { font-size: 11.5px; border-bottom: 1px solid #14292d; padding-bottom: 1px; }
+.lx-tabs { display: flex; gap: 6px; margin-bottom: 14px; overflow-x: auto; scrollbar-width: none; }
+.lx-tabs::-webkit-scrollbar { display: none; }
+.lx-tabs button { flex: none; font-size: 12px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(20, 41, 45, .15); background: transparent; }
+.lx-tabs button.on { background: #14292d; color: #fff; border-color: #14292d; }
+.lx-rank { position: absolute; bottom: 8px; inset-inline-end: 12px; font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; font-weight: 300; font-size: 22px; color: #14292d; z-index: 2; direction: ltr; }
+.lx-skinbox { border-radius: 24px; padding: 14px; }
+.lx-skinbox .skin-chip { background: rgba(255, 255, 255, .55); border: 1px solid rgba(255, 255, 255, .85); }
+.lx-test { margin-top: 30px; border-radius: 24px; padding: 22px; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: rgba(20, 41, 45, .9); color: #fff; }
+.lx-test strong { font-size: 16px; }
+.lx-test p { font-size: 12px; color: #b9cccf; margin-top: 2px; }
+.lx-test a { flex: none; border: 1px solid rgba(255, 255, 255, .5); border-radius: 999px; padding: 8px 16px; font-size: 12.5px; }
+/* product cards: white porcelain tile, quiet type */
+.pcard .pcard-media { background: #fff; border-radius: 18px; border: 1px solid rgba(255, 255, 255, .9); box-shadow: 0 10px 30px rgba(20, 60, 66, .06); overflow: hidden; }
+.pcard-body { text-align: start; padding: 10px 2px 0; }
+.pcard-brand { font-family: "Helvetica Neue", "Segoe UI", Arial, sans-serif; font-size: 10px; letter-spacing: .14em; color: #6a8488; text-align: start; }
+html[dir="rtl"] .pcard-brand { text-align: right; }
+.pcard-name { font-size: 12.5px; line-height: 1.65; }
+.pcard-price { font-size: 13.5px; font-weight: 700; color: #14292d; }
+.trust-item { background: rgba(255, 255, 255, .42); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
+.skin-chip .skin-ico { color: #2f8794; background: rgba(92, 180, 192, .12); }

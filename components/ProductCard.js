@@ -7,7 +7,7 @@ import { useLang } from "./LangProvider";
 import { formatPrice, discountPercent, num } from "@/lib/products";
 import { pf } from "@/lib/i18n";
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, rank }) {
   const { lang, t } = useLang();
   const off = discountPercent(product);
   return (
@@ -15,6 +15,7 @@ export default function ProductCard({ product }) {
       <div className="pcard-media">
         <ProductImage product={product} />
         <WishButton slug={product.slug} />
+        {rank && <span className="lx-rank">{String(rank).padStart(2, "0")}</span>}
         {product.inStock === false ? (
           <span className="sale-badge soldout-badge">{t("p.soldout")}</span>
         ) : (

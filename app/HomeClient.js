@@ -1,21 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import ProductCard from "@/components/ProductCard";
 import SkinShop from "@/components/SkinShop";
 import SectionTitle from "@/components/SectionTitle";
-import HeroVideo from "@/components/HeroVideo";
 import Icon from "@/components/Icons";
 import BrandCarousel from "@/components/BrandCarousel";
-import FeatureBanner from "@/components/FeatureBanner";
-import Wheel from "@/components/Wheel";
 import Reviews from "@/components/Reviews";
 import PostCard from "@/components/PostCard";
 import { getPosts } from "@/lib/blog";
 import { useLang } from "@/components/LangProvider";
 import { getAllProducts, getBestsellers, getNewest, usedTypes, catPhoto } from "@/lib/products";
-import site from "@/data/site.json";
 
 
 const ABOUT = {
@@ -45,77 +41,148 @@ const ABOUT = {
   },
 };
 
+const TX = {
+  fa: {
+    search: "جستجوی محصول، برند یا نگرانی پوستی",
+    s1k: "New in", s1t: "تازه‌ها رسیدند", s1p: "محصولات جدید و اورجینال، مستقیم از کوریای جنوبی.", s1c: "مشاهدهٔ تازه‌ها",
+    s2k: "Best seller", s2t: "پرفروش‌ترین‌های هفته", s2p: "محبوب‌ترین انتخاب‌های مشتریان K Beauty AFG.", s2c: "دیدن رنکینگ",
+    s3k: "Skin test", s3t: "پوستت را بشناس", s3p: "تست یک‌دقیقه‌ای و محصولات مناسب پوست تو.", s3c: "شروع تست",
+    rank: "پرفروش‌های هفته", all: "همه", newT: "تازه رسیده", skinT: "بر اساس نوع پوست", see: "همه",
+    testT: "پوستت را بشناس", testP: "تست یک‌دقیقه‌ای و روتین پیشنهادی", testC: "شروع تست",
+  },
+  en: {
+    search: "Search products, brands or skin concerns",
+    s1k: "New in", s1t: "New arrivals are here", s1p: "New, authentic products straight from South Korea.", s1c: "See what's new",
+    s2k: "Best seller", s2t: "This week's best sellers", s2p: "The most-loved picks of K Beauty AFG customers.", s2c: "See ranking",
+    s3k: "Skin test", s3t: "Know your skin", s3p: "A one-minute test and products that suit you.", s3c: "Start the test",
+    rank: "Best sellers this week", all: "All", newT: "New arrivals", skinT: "Shop by skin type", see: "All",
+    testT: "Know your skin", testP: "One-minute test and a suggested routine", testC: "Start the test",
+  },
+  ko: {
+    search: "제품, 브랜드, 피부 고민 검색",
+    s1k: "New in", s1t: "신상품 입고", s1p: "한국에서 직접 온 새로운 정품.", s1c: "신상품 보기",
+    s2k: "Best seller", s2t: "이번 주 베스트셀러", s2p: "K Beauty AFG 고객이 가장 사랑한 제품.", s2c: "랭킹 보기",
+    s3k: "Skin test", s3t: "내 피부 알아보기", s3p: "1분 테스트와 맞춤 제품.", s3c: "테스트 시작",
+    rank: "이번 주 베스트", all: "전체", newT: "신상품", skinT: "피부 타입별 쇼핑", see: "전체",
+    testT: "내 피부 알아보기", testP: "1분 테스트와 추천 루틴", testC: "테스트 시작",
+  },
+};
+
+function SecHead({ en, title, href, see }) {
+  return (
+    <div className="lx-head">
+      <div>
+        <span className="lx-en">{en}</span>
+        <h2>{title}</h2>
+      </div>
+      {href && <Link href={href} className="lx-see">{see}</Link>}
+    </div>
+  );
+}
+
 export default function HomeClient() {
-  const [go, setGo] = useState(false);
-  const mounted = useRef(Date.now());
-  // Texts come in once the video is playing (after the loading star), or after 2.5s at the latest.
-  // Texts come in ~2s after the video shows (or 3.5s at the latest, e.g. if autoplay is blocked)
-  const started = useRef(false);
-  const onVideo = useCallback(() => {
-    if (started.current) return;
-    started.current = true;
-    setTimeout(() => setGo(true), 2000);
-  }, []);
-  useEffect(() => {
-    window.addEventListener("hero-video-ready", onVideo);
-    const id = setTimeout(() => setGo(true), 3500);
-    return () => {
-      clearTimeout(id);
-      window.removeEventListener("hero-video-ready", onVideo);
-    };
-  }, [onVideo]);
   const { t, types, lang } = useLang();
+  const x = TX[lang] || TX.fa;
   const dir = lang === "fa" ? "rtl" : "ltr";
-  const bestsellers = getBestsellers();
+  const all = getAllProducts().filter((p) => p.inStock !== false);
+  const bestsellers = getBestsellers().filter((p) => p.inStock !== false);
   const newest = getNewest(8);
+  const slides = [
+    { k: x.s1k, t: x.s1t, p: x.s1p, c: x.s1c, href: "#newest", img: newest[0]?.image },
+    { k: x.s2k, t: x.s2t, p: x.s2p, c: x.s2c, href: "#ranking", img: bestsellers[0]?.image },
+    { k: x.s3k, t: x.s3t, p: x.s3p, c: x.s3c, href: "/skin-test", img: (bestsellers[1] || newest[1])?.image },
+  ];
+  const [slide, setSlide] = useState(0);
+  useEffect(() => {
+    const id = setInterval(() => setSlide((n) => (n + 1) % slides.length), 5500);
+    return () => clearInterval(id);
+  }, [slides.length]);
+  const [tab, setTab] = useState("all");
+  const typeList = Object.entries(usedTypes(types));
+  const ranked = all
+    .filter((p) => tab === "all" || p.type === tab)
+    .sort((a, b) => (b.bestseller ? 1 : 0) - (a.bestseller ? 1 : 0))
+    .slice(0, 4);
+  const [q, setQ] = useState("");
 
   return (
-    <div className="home-cream">
-      <section className={`hero hero-video ${go ? "go" : ""}`}>
-        <HeroVideo onPlaying={onVideo} />
-        <div className="container hero-content">
-          <span className="kicker h-kicker">{t("home.kicker")}</span>
-          <h1>
-            <span className="h-line">
-              <span className="h-inner" style={{ "--d": "0.15s" }}>
-                {t("home.title1")}
-              </span>
-            </span>
-            <span className="h-line">
-              <span className="h-inner" style={{ "--d": "0.3s" }}>
-                {t("home.title2")}
-              </span>
-            </span>
-          </h1>
-          <p className="h-sub">{t("home.sub")}</p>
-          <div className="hero-actions h-actions">
-            <Link href="/shop" className="btn btn-ink">
-              {t("home.cta")}
-            </Link>
-            <Link href="/skin-test" className="btn btn-glass-line">
-              {t("home.cta2")}
-            </Link>
-          </div>
-        </div>
-        <button
-          className="scroll-cue"
-          onClick={() => document.getElementById("after-hero")?.scrollIntoView({ behavior: "smooth" })}
-          aria-label={t("home.scroll")}
+    <div className="home-cream lx-home">
+      <div className="container">
+        <form
+          className="lx-search glass-lux"
+          onSubmit={(e) => {
+            e.preventDefault();
+            window.location.href = `/shop/?q=${encodeURIComponent(q)}`;
+          }}
         >
-          <span className="scroll-cue-ring">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-            <svg className="second" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M6 9l6 6 6-6" />
-            </svg>
-          </span>
-        </button>
-      </section>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"><circle cx="11" cy="11" r="7" /><path d="M20 20l-3.5-3.5" /></svg>
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={x.search} aria-label={x.search} />
+        </form>
 
+        <section className="lx-hero glass-lux" aria-roledescription="carousel">
+          {slides.map((s, i) => (
+            <div key={i} className={`lx-slide ${i === slide ? "on" : ""}`} aria-hidden={i !== slide}>
+              <span className="lx-en">{s.k}</span>
+              <h1 className="lx-h1">{s.t}</h1>
+              <p>{s.p}</p>
+              <Link href={s.href} className="lx-btn" tabIndex={i === slide ? 0 : -1}>{s.c}</Link>
+              {s.img && <img className="lx-hero-img" src={s.img} alt="" width="300" height="300" />}
+            </div>
+          ))}
+          <div className="lx-dots">
+            {slides.map((_, i) => (
+              <button key={i} className={i === slide ? "on" : ""} onClick={() => setSlide(i)} aria-label={`${i + 1}`} />
+            ))}
+          </div>
+        </section>
 
-      <section className="section" id="after-hero">
-        <div className="container">
+        <nav className="lx-cats" aria-label={t("home.cat")}>
+          {typeList.map(([key, label]) => (
+            <Link key={key} href={`/shop?type=${key}`}>
+              <span className="lx-cat-ring glass-lux"><img src={catPhoto(key)} alt="" width="60" height="60" loading="lazy" /></span>
+              {label}
+            </Link>
+          ))}
+        </nav>
+
+        <section id="ranking" className="lx-sec">
+          <SecHead en="Ranking" title={x.rank} href="/shop" see={x.see} />
+          <div className="lx-tabs">
+            <button className={tab === "all" ? "on" : ""} onClick={() => setTab("all")}>{x.all}</button>
+            {typeList.map(([key, label]) => (
+              <button key={key} className={tab === key ? "on" : ""} onClick={() => setTab(key)}>{label}</button>
+            ))}
+          </div>
+          <div className="grid">
+            {ranked.map((p, i) => (
+              <ProductCard key={p.slug} product={p} rank={i + 1} />
+            ))}
+          </div>
+        </section>
+
+        <section id="newest" className="lx-sec">
+          <SecHead en="Just arrived" title={x.newT} href="/shop" see={x.see} />
+          <div className="hrow">
+            {newest.map((p) => (
+              <ProductCard key={p.slug} product={p} />
+            ))}
+          </div>
+        </section>
+
+        <section id="skin-shop" className="lx-sec">
+          <SecHead en="Shop by skin" title={x.skinT} />
+          <div className="glass-lux lx-skinbox"><SkinShop /></div>
+        </section>
+
+        <section className="lx-test">
+          <div>
+            <strong>{x.testT}</strong>
+            <p>{x.testP}</p>
+          </div>
+          <Link href="/skin-test">{x.testC}</Link>
+        </section>
+
+        <section id="after-hero" className="lx-sec">
           <div className="trust">
             {[1, 2, 3, 4].map((n) => (
               <div key={n} className="trust-item">
@@ -127,70 +194,10 @@ export default function HomeClient() {
               </div>
             ))}
           </div>
-        </div>
-      </section>
-
-      <section className="section section-fbn">
-        <div className="container">
-          <FeatureBanner products={bestsellers} />
-          <div className="center-row">
-            <Link href="/shop" className="link-line">
-              {t("home.all")}
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      <section className="section" id="newest">
-        <div className="container">
-          <SectionTitle center kicker={t("home.newKicker")}>
-            {t("home.new")}
-          </SectionTitle>
-          <div className="hrow">
-            {newest.map((p) => (
-              <ProductCard key={p.slug} product={p} />
-            ))}
-          </div>
-        </div>
-      </section>
+        </section>
+      </div>
 
       <Reviews kicker={t("home.revKicker")} title={t("home.rev")} />
-      <section className="section">
-        <div className="container">
-          <SectionTitle center kicker={t("home.catKicker")}>
-            {t("home.cat")}
-          </SectionTitle>
-          <Wheel
-            dir={dir}
-            items={Object.entries(usedTypes(types)).map(([key, label]) => ({
-              key,
-              href: `/shop?type=${key}`,
-              label,
-              node: (
-                <img
-                  className="wheel-photo"
-                  src={catPhoto(key)}
-                  alt={label}
-                  width="420"
-                  height="420"
-                  loading="lazy"
-                  draggable="false"
-                />
-              ),
-            }))}
-          />
-        </div>
-      </section>
-
-      <section className="section" id="skin-shop">
-        <div className="container">
-          <SectionTitle center kicker={t("home.skinKicker")}>
-            {t("home.skin")}
-          </SectionTitle>
-          <SkinShop />
-        </div>
-      </section>
-
       <section className="section">
         <div className="container">
           <SectionTitle center kicker={t("home.brandKicker")}>
