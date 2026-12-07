@@ -1299,3 +1299,33 @@ html[dir="rtl"] .pcard-brand { text-align: right; }
 .lx-hero-video .lx-dots { top: 16px; bottom: auto; }
 .lx-hero-video .lx-dots button { background: #fff; opacity: .5; }
 .lx-hero-video .lx-dots button.on { opacity: 1; }
+
+/* Hero video v3: same height as before, full width, no rounded box; top and bottom edges melt into the page background */
+.lx-hero-video { margin: 12px -22px 0; border-radius: 0; border: 0; box-shadow: none; background: transparent; aspect-ratio: auto; height: 420px; min-height: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 16%, #000 80%, transparent 100%); }
+@media (min-width: 700px) { .lx-hero-video { margin: 12px auto 0; max-width: 760px; height: 520px;
+  -webkit-mask-image: radial-gradient(120% 100% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(120% 100% at 50% 50%, #000 55%, transparent 100%); } }
+.lx-hero-video .lx-slide { transition: opacity .9s ease; }
+.lx-hero-video .lx-dots { top: 70px; }
+.lx-vlabel {
+  inset-inline: 22px; bottom: 96px; border-radius: 20px; padding: 12px 16px;
+  background: rgba(255, 255, 255, .16);
+  -webkit-backdrop-filter: blur(28px) saturate(1.8); backdrop-filter: blur(28px) saturate(1.8);
+  border: 1px solid rgba(255, 255, 255, .5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .7), inset 0 -1px 0 rgba(255, 255, 255, .15), 0 8px 24px rgba(0, 0, 0, .08);
+  color: #fff; text-shadow: 0 1px 8px rgba(0, 0, 0, .25);
+}
+.lx-vlabel span { color: rgba(255, 255, 255, .85); }
+/* Refined glass edge: thin light-catching gradient border (search + video label) */
+.lx-search, .lx-vlabel { position: relative; border-color: transparent !important; }
+.lx-search::before, .lx-vlabel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, .95), rgba(255, 255, 255, .25) 40%, rgba(255, 255, 255, .08) 60%, rgba(255, 255, 255, .7));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+}
+.lx-search { background: rgba(255, 255, 255, .38); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 8px 26px rgba(20, 60, 66, .07); }
+.lx-search:focus-within::before { background: linear-gradient(135deg, #5CB4C0, rgba(92, 180, 192, .2) 50%, #5CB4C0); }
+.lx-vlabel { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 10px 30px rgba(0, 0, 0, .1); }

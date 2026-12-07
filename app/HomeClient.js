@@ -95,11 +95,13 @@ export default function HomeClient() {
     { v: "hero6", href: "/categories", en: "K-Beauty", label: { fa: "مراقبت پوست به سبک کره‌ای", en: "Korean-style skincare", ko: "한국식 스킨케어" } },
   ].map((x) => ({ ...x, p: getAllProducts().find((p) => p.slug === x.slug) }));
   const [slide, setSlide] = useState(0);
+  const [ending, setEnding] = useState(false);
   const vids = useRef([]);
   useEffect(() => {
     vids.current.forEach((el, i) => {
       if (!el) return;
       if (i === slide) {
+        setEnding(false);
         el.currentTime = 0;
         el.play().catch(() => {});
       } else el.pause();
@@ -135,7 +137,7 @@ export default function HomeClient() {
             <Link
               key={sl.v}
               href={sl.href || `/product/${sl.slug}`}
-              className={`lx-slide ${i === slide ? "on" : ""}`}
+              className={`lx-slide ${i === slide ? "on" : ""} ${i === slide && ending ? "ending" : ""}`}
               aria-hidden={i !== slide}
               tabIndex={i === slide ? 0 : -1}
             >
@@ -146,6 +148,10 @@ export default function HomeClient() {
                 muted
                 playsInline
                 preload={i === slide || i === (slide + 1) % slides.length ? "auto" : "none"}
+                onTimeUpdate={(e) => {
+                  const v = e.currentTarget;
+                  if (i === slide && v.duration && v.duration - v.currentTime < 0.9) setEnding(true);
+                }}
                 onEnded={() => setSlide((n) => (n + 1) % slides.length)}
               />
               {sl.label && (
