@@ -11,7 +11,7 @@ export async function generateMetadata({ params }) {
   const p = getProduct(slug);
   if (!p) return {};
   const title = `${p.name} ${p.brand}${p.name_en ? ` | ${p.name_en}` : ""}`;
-  const description = `${p.short} قیمت: ${p.price.toLocaleString("fa-AF")} افغانی. محصول اورجینال و اصل کوریایی (کره‌ای)، ارسال به همهٔ ولایات افغانستان.`;
+  const description = `${p.short} قیمت: ${p.price.toLocaleString("fa-AF")} افغانی. ${p.origin === "usa" ? "محصول اورجینال و اصل" : "محصول اورجینال و اصل کوریایی (کره‌ای)"}، ارسال به همهٔ ولایات افغانستان.`;
   return {
     title,
     description,
@@ -36,7 +36,7 @@ function productLd(p) {
       url: `${SITE}/product/${p.slug}/`,
       priceCurrency: "AFN",
       price: p.price,
-      availability: "https://schema.org/InStock",
+      availability: p.inStock === false ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
       itemCondition: "https://schema.org/NewCondition",
       seller: { "@id": `${SITE}/#store` },
     },

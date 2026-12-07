@@ -88,5 +88,41 @@
     "match": [
       "Lilyeve"
     ]
+  },
+  {
+    "slug": "cerave",
+    "name": "CeraVe",
+    "name_fa": "سراوی",
+    "logo": "/brands/cerave.jpg",
+    "match": [
+      "CeraVe"
+    ]
+  },
+  {
+    "slug": "dr-melaxin",
+    "name": "Dr.Melaxin",
+    "name_fa": "داکتر ملاکسین",
+    "logo": "/brands/dr-melaxin.jpg",
+    "match": [
+      "Dr.Melaxin"
+    ]
+  },
+  {
+    "slug": "celimax",
+    "name": "celimax",
+    "name_fa": "سلیمکس",
+    "logo": "/brands/celimax.jpg",
+    "match": [
+      "celimax"
+    ]
+  },
+  {
+    "slug": "numbuzin",
+    "name": "numbuzin",
+    "name_fa": "نامبوزین",
+    "logo": "/brands/numbuzin.jpg",
+    "match": [
+      "numbuzin"
+    ]
   }
 ]

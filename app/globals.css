@@ -1214,3 +1214,11 @@ body { padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
 .hrow .pcard-name { font-size: 12px; }
 .hrow .pcard-price { font-size: 12px; }
 @media (min-width: 768px) { .hrow > .pcard { flex-basis: 190px; } }
+
+/* Shop by skin type */
+.skin-shop { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+@media (min-width: 700px) { .skin-shop { grid-template-columns: repeat(4, 1fr); } }
+.skin-chip { display: flex; align-items: center; gap: 10px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid #e6eef0; font-size: 14px; }
+.skin-chip .skin-ico { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; background: #e8f5f7; font-size: 18px; }
+.skin-chip strong { flex: 1; font-weight: 500; white-space: nowrap; }
+.skin-chip small { color: #5CB4C0; font-size: 12px; }

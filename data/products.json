@@ -1778,7 +1778,8 @@
     ],
     "image": "/products/cerave-balancing-air-foam-cleanser.jpg",
     "fullIngredients": "",
-    "fullIngredients_en": ""
+    "fullIngredients_en": "",
+    "origin": "usa"
   },
   {
     "slug": "cerave-foaming-facial-cleanser",
@@ -1869,7 +1870,8 @@
     ],
     "image": "/products/cerave-foaming-facial-cleanser.jpg",
     "fullIngredients": "",
-    "fullIngredients_en": ""
+    "fullIngredients_en": "",
+    "origin": "usa"
   },
   {
     "slug": "skin1004-madagascar-centella-ampoule-foam",
@@ -2217,6 +2219,465 @@
       "سرم"
     ],
     "image": "/products/celimax-noni-ampoule.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "arencia-retinal-booster-shot",
+    "name": "کرم صورت و دور چشم رتینال بوستر شات آرنسیا",
+    "name_en": "Retinal Booster Shot (Face & Eye Cream)",
+    "name_ko": "아렌시아 레티날 부스터 샷",
+    "brand": "Arencia",
+    "brand_fa": "آرنسیا",
+    "type": "cream",
+    "skin": [
+      "dry",
+      "combination",
+      "oily"
+    ],
+    "price": 1350,
+    "size": "30 ml",
+    "bestseller": false,
+    "short": "کرم رتینال برای صورت و دور چشم، برای پوستی سفت‌تر و صاف‌تر.",
+    "short_en": "Retinal cream for face and eyes, for firmer, smoother-looking skin.",
+    "short_ko": "얼굴과 눈가용 레티날 탄력 크림.",
+    "about": "رتینال بوستر شات آرنسیا یک کرم مرطوب‌کننده برای صورت و دور چشم است با ۲٪ کمپلکس Retin-A و کافئین. برای پوستی سفت‌تر و صاف‌تر و کم‌رنگ‌تر نشان دادن خطوط ریز ساخته شده است. چون رتینال دارد، شب‌ها استفاده کنید و صبح ضدآفتاب بزنید؛ اگر تازه رتینال را شروع می‌کنید، یک شب در میان شروع کنید.",
+    "about_en": "Arencia Retinal Booster Shot is a face and eye moisturiser with a 2% Retin-A complex and caffeine, made for firmer, smoother-looking skin and softer-looking fine lines. As it contains retinal, use it at night and wear sunscreen in the morning; if you are new to retinal, start every other night.",
+    "about_ko": "아렌시아 레티날 부스터 샷은 레틴-A 컴플렉스 2%와 카페인이 담긴 얼굴·눈가 크림으로 탄력 있고 매끈한 피부를 위해 만들어졌습니다. 레티날이 함유되어 저녁에 사용하고 아침에는 선크림을 바르세요. 처음이라면 이틀에 한 번부터 시작하세요.",
+    "benefits": [
+      "برای پوستی سفت‌تر و خطوط ریز کم‌رنگ‌تر.",
+      "هم برای صورت و هم دور چشم.",
+      "کافئین به دور چشم حس شادابی می‌دهد."
+    ],
+    "benefits_en": [
+      "For firmer-looking skin and softer-looking fine lines.",
+      "For both face and eye area.",
+      "Caffeine refreshes the look of the eye area."
+    ],
+    "benefits_ko": [
+      "탄력 있는 피부와 잔주름 케어.",
+      "얼굴과 눈가 모두 사용.",
+      "카페인으로 생기 있는 눈가."
+    ],
+    "keyIngredients": [
+      {
+        "name": "کمپلکس Retin-A (۲٪)",
+        "desc": "سفتی و صافی پوست",
+        "name_en": "Retin-A Complex (2%)",
+        "desc_en": "Firmness and smoothness",
+        "name_ko": "레틴-A 컴플렉스 2%",
+        "desc_ko": "탄력과 매끈함"
+      },
+      {
+        "name": "کافئین",
+        "desc": "شادابی دور چشم",
+        "name_en": "Caffeine",
+        "desc_en": "Refreshed eye area",
+        "name_ko": "카페인",
+        "desc_ko": "생기 있는 눈가"
+      }
+    ],
+    "steps": [
+      "شب‌ها بعد از سرم، مقدار کمی روی صورت و دور چشم بزنید.",
+      "با ضربه‌های آرام جذب کنید.",
+      "حتماً صبح‌ها ضدآفتاب بزنید."
+    ],
+    "steps_en": [
+      "At night after serum, apply a small amount to face and eye area.",
+      "Pat gently to absorb.",
+      "Always wear sunscreen in the morning."
+    ],
+    "steps_ko": [
+      "저녁 세럼 후 얼굴과 눈가에 소량 바르세요.",
+      "톡톡 두드려 흡수시키세요.",
+      "아침에는 꼭 선크림을 바르세요."
+    ],
+    "keywords": [
+      "آرنسیا",
+      "ارنسیا",
+      "arencia",
+      "رتینال",
+      "رتینول",
+      "بوستر شات",
+      "دور چشم",
+      "کرم ضد چروک"
+    ],
+    "image": "/products/arencia-retinal-booster-shot.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "arencia-pdrn-booster-shot",
+    "name": "کرم صورت و دور چشم PDRN بوستر شات آرنسیا",
+    "name_en": "PDRN Booster Shot (Face & Eye Cream)",
+    "name_ko": "아렌시아 PDRN 부스터 샷",
+    "brand": "Arencia",
+    "brand_fa": "آرنسیا",
+    "type": "cream",
+    "skin": [
+      "dry",
+      "combination",
+      "sensitive",
+      "oily"
+    ],
+    "price": 1350,
+    "size": "30 ml",
+    "bestseller": false,
+    "short": "ژل‌کرم صورتی با PDRN و پپتید برای پوستی آرام و درخشان.",
+    "short_en": "Pink gel-cream with PDRN and peptides for calm, radiant-looking skin.",
+    "short_ko": "PDRN과 펩타이드의 진정·광채 젤크림.",
+    "about": "PDRN بوستر شات آرنسیا یک ژل‌کرم سبک صورتی برای صورت و دور چشم است با ۵٪ کمپلکس Rosy-PDRN، PDRN سالمون، پپتیدها، نیاسینامید و پانتنول. به پوست خسته حس آرامش می‌دهد و آن را پرتر و درخشان‌تر نشان می‌دهد. سبک است و سنگینی نمی‌کند؛ صبح و شب قابل استفاده است.",
+    "about_en": "Arencia PDRN Booster Shot is a light pink gel-cream for face and eyes with a 5% Rosy-PDRN complex, salmon PDRN, peptides, niacinamide and panthenol. It leaves tired skin feeling calm and looking plumper and more radiant, absorbing without heaviness. Use morning and night.",
+    "about_ko": "아렌시아 PDRN 부스터 샷은 로지-PDRN 컴플렉스 5%, 연어 PDRN, 펩타이드, 나이아신아마이드, 판테놀이 담긴 가벼운 핑크 젤크림입니다. 지친 피부를 편안하고 탱탱하며 빛나게 가꿔 줍니다. 아침저녁 사용 가능합니다.",
+    "benefits": [
+      "به پوست خسته حس آرامش می‌دهد.",
+      "پوست پرتر و درخشان‌تر به نظر می‌رسد.",
+      "بافت سبک ژل‌کرم؛ برای صورت و دور چشم."
+    ],
+    "benefits_en": [
+      "Comforts tired skin.",
+      "For plumper, more radiant-looking skin.",
+      "Light gel-cream for face and eyes."
+    ],
+    "benefits_ko": [
+      "지친 피부를 편안하게.",
+      "탱탱하고 빛나는 피부.",
+      "가벼운 젤크림, 얼굴·눈가용."
+    ],
+    "keyIngredients": [
+      {
+        "name": "کمپلکس Rosy-PDRN (۵٪)",
+        "desc": "آرامش و درخشش",
+        "name_en": "Rosy-PDRN Complex (5%)",
+        "desc_en": "Comfort and radiance",
+        "name_ko": "로지-PDRN 컴플렉스 5%",
+        "desc_ko": "진정과 광채"
+      },
+      {
+        "name": "پپتیدها",
+        "desc": "پوستی سفت‌تر به نظر",
+        "name_en": "Peptides",
+        "desc_en": "Firmer-looking skin",
+        "name_ko": "펩타이드",
+        "desc_ko": "탄력"
+      },
+      {
+        "name": "نیاسینامید و پانتنول",
+        "desc": "رطوبت و آرامش",
+        "name_en": "Niacinamide & Panthenol",
+        "desc_en": "Moisture and comfort",
+        "name_ko": "나이아신아마이드·판테놀",
+        "desc_ko": "보습과 진정"
+      }
+    ],
+    "steps": [
+      "صبح و شب در مرحلهٔ کرم، مقدار کمی روی صورت و دور چشم بزنید.",
+      "به آرامی پخش کنید و با ضربه جذب کنید.",
+      "صبح‌ها بعد از آن ضدآفتاب بزنید."
+    ],
+    "steps_en": [
+      "Morning and night at the cream step, apply a small amount to face and eyes.",
+      "Spread gently and pat to absorb.",
+      "Follow with sunscreen in the morning."
+    ],
+    "steps_ko": [
+      "아침저녁 크림 단계에서 얼굴과 눈가에 바르세요.",
+      "부드럽게 펴 바르고 두드려 흡수시키세요.",
+      "아침에는 선크림으로 마무리하세요."
+    ],
+    "keywords": [
+      "آرنسیا",
+      "ارنسیا",
+      "arencia",
+      "PDRN",
+      "پی دی آر ان",
+      "سالمون",
+      "بوستر شات",
+      "دور چشم",
+      "پپتید"
+    ],
+    "image": "/products/arencia-pdrn-booster-shot.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "arencia-eraser-shot-glycolic-acid-booster",
+    "name": "کرم اریزر شات گلیکولیک اسید بوستر آرنسیا",
+    "name_en": "Eraser Shot Glycolic Acid Booster",
+    "name_ko": "아렌시아 이레이저 샷 글리콜릭 애씨드 부스터",
+    "brand": "Arencia",
+    "brand_fa": "آرنسیا",
+    "type": "cream",
+    "skin": [
+      "oily",
+      "combination"
+    ],
+    "price": 1350,
+    "size": "30 ml",
+    "bestseller": false,
+    "short": "کرم لایه‌بردار ملایم با گلیکولیک اسید و BHA برای پوست جوش‌دار و منافذ.",
+    "short_en": "Gentle exfoliating cream with glycolic acid and BHA for blemish-prone skin.",
+    "short_ko": "글리콜릭 애씨드와 BHA의 순한 각질 케어 크림.",
+    "about": "اریزر شات آرنسیا یک کرم مرطوب‌کنندهٔ صورت با گلیکولیک اسید و BHA است که لایه‌برداری ملایم می‌کند. به صاف‌تر شدن بافت پوست، تمیز ماندن منافذ و کنترل چربی کمک می‌کند و نیاسینامید هم دارد. برای پوست چرب، مختلط و جوش‌دار مناسب است. چون اسید دارد، صبح‌ها حتماً ضدآفتاب بزنید.",
+    "about_en": "Arencia Eraser Shot is a facial moisturiser with glycolic acid and BHA for gentle exfoliation. It helps smooth skin texture, keep pores clear and balance oil, with added niacinamide. Suited to oily, combination and blemish-prone skin. As it contains acids, wear sunscreen in the morning.",
+    "about_ko": "아렌시아 이레이저 샷은 글리콜릭 애씨드와 BHA가 담긴 얼굴 크림으로 순하게 각질을 케어합니다. 매끈한 피부결, 깨끗한 모공, 유분 밸런스에 도움을 주며 나이아신아마이드도 함유했습니다. 지성·복합성·트러블 피부에 좋습니다. 산 성분이 있어 아침에는 선크림을 바르세요.",
+    "benefits": [
+      "لایه‌برداری ملایم؛ بافت پوست صاف‌تر.",
+      "به تمیز ماندن منافذ و کنترل چربی کمک می‌کند.",
+      "برای پوست جوش‌دار."
+    ],
+    "benefits_en": [
+      "Gentle exfoliation for smoother texture.",
+      "Helps keep pores clear and balance oil.",
+      "For blemish-prone skin."
+    ],
+    "benefits_ko": [
+      "순한 각질 케어로 매끈한 피부결.",
+      "모공과 유분 관리.",
+      "트러블 피부용."
+    ],
+    "keyIngredients": [
+      {
+        "name": "گلیکولیک اسید (AHA)",
+        "desc": "لایه‌برداری ملایم",
+        "name_en": "Glycolic Acid (AHA)",
+        "desc_en": "Gentle exfoliation",
+        "name_ko": "글리콜릭 애씨드",
+        "desc_ko": "순한 각질 케어"
+      },
+      {
+        "name": "BHA",
+        "desc": "تمیزی منافذ",
+        "name_en": "BHA",
+        "desc_en": "Clear pores",
+        "name_ko": "BHA",
+        "desc_ko": "모공 케어"
+      },
+      {
+        "name": "نیاسینامید",
+        "desc": "پوستی یکدست‌تر به نظر",
+        "name_en": "Niacinamide",
+        "desc_en": "More even-looking tone",
+        "name_ko": "나이아신아마이드",
+        "desc_ko": "맑은 피부톤"
+      }
+    ],
+    "steps": [
+      "بعد از شستن و تونر، مقدار کمی روی صورت بزنید.",
+      "از دور چشم و لب دور نگه دارید.",
+      "حتماً صبح‌ها ضدآفتاب بزنید."
+    ],
+    "steps_en": [
+      "After cleansing and toner, apply a small amount to the face.",
+      "Avoid the eye and lip area.",
+      "Always wear sunscreen in the morning."
+    ],
+    "steps_ko": [
+      "세안과 토너 후 얼굴에 소량 바르세요.",
+      "눈가와 입술은 피하세요.",
+      "아침에는 꼭 선크림을 바르세요."
+    ],
+    "keywords": [
+      "آرنسیا",
+      "ارنسیا",
+      "arencia",
+      "اریزر",
+      "گلیکولیک",
+      "اسید",
+      "لایه بردار",
+      "جوش",
+      "آکنه",
+      "BHA"
+    ],
+    "image": "/products/arencia-eraser-shot-glycolic-acid-booster.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "celimax-retinal-shot-tightening-booster",
+    "name": "بوستر سفت‌کنندهٔ رتینال شات سلیمکس",
+    "name_en": "The Vita-A Retinal Shot Tightening Booster",
+    "name_ko": "셀리맥스 레티날 샷 타이트닝 부스터",
+    "brand": "celimax",
+    "brand_fa": "سلیمکس",
+    "type": "serum",
+    "skin": [
+      "dry",
+      "combination",
+      "oily"
+    ],
+    "price": 930,
+    "size": "15 ml",
+    "bestseller": false,
+    "short": "بوستر شبانه با ۰٫۱٪ رتینال و ماتریکسیل برای پوستی سفت‌تر.",
+    "short_en": "Night booster with 0.1% retinal and Matrixyl for firmer-looking skin.",
+    "short_ko": "레티날 0.1%와 매트릭실의 나이트 부스터.",
+    "about": "رتینال شات سلیمکس یک بوستر غلیظ شبانه است با ۰٫۱٪ رتینال لیپوزومی، ۳٪ ماتریکسیل ۳۰۰۰ (پپتید)، ۱٪ پانتنول و ذرات ریز A-Shot. برای خطوط ریز، منافذ و پوستی سفت‌تر ساخته شده است. اگر تازه رتینال را شروع می‌کنید، دو هفتهٔ اول یک شب در میان استفاده کنید و صبح‌ها حتماً ضدآفتاب بزنید.",
+    "about_en": "celimax Retinal Shot is a concentrated night booster with 0.1% liposomal retinal, 3% Matrixyl 3000 peptides, 1% panthenol and A-Shot micro-particles, made for fine lines, pores and firmer-looking skin. If you are new to retinal, use it every other night for the first two weeks, and always wear sunscreen in the morning.",
+    "about_ko": "셀리맥스 레티날 샷은 리포좀 레티날 0.1%, 매트릭실 3000 3%, 판테놀 1%, A-Shot 마이크로 입자를 담은 나이트 부스터로 잔주름, 모공, 탄력 케어를 위해 만들어졌습니다. 처음이라면 2주간 이틀에 한 번 사용하고, 아침에는 꼭 선크림을 바르세요.",
+    "benefits": [
+      "برای خطوط ریز و پوستی سفت‌تر.",
+      "به جمع‌تر نشان دادن منافذ کمک می‌کند.",
+      "پانتنول برای حس آرامش پوست."
+    ],
+    "benefits_en": [
+      "For fine lines and firmer-looking skin.",
+      "Helps pores look tighter.",
+      "Panthenol for a comforting feel."
+    ],
+    "benefits_ko": [
+      "잔주름과 탄력 케어.",
+      "모공을 탄탄하게.",
+      "판테놀로 편안하게."
+    ],
+    "keyIngredients": [
+      {
+        "name": "رتینال ۰٫۱٪",
+        "desc": "صافی و سفتی پوست",
+        "name_en": "Retinal 0.1%",
+        "desc_en": "Smoothness and firmness",
+        "name_ko": "레티날 0.1%",
+        "desc_ko": "매끈함과 탄력"
+      },
+      {
+        "name": "ماتریکسیل ۳۰۰۰ (۳٪)",
+        "desc": "پپتید برای پوستی سفت‌تر",
+        "name_en": "Matrixyl 3000 (3%)",
+        "desc_en": "Peptides for firmer-looking skin",
+        "name_ko": "매트릭실 3000 3%",
+        "desc_ko": "탄력 펩타이드"
+      },
+      {
+        "name": "پانتنول ۱٪",
+        "desc": "حس آرامش",
+        "name_en": "Panthenol 1%",
+        "desc_en": "Comforting feel",
+        "name_ko": "판테놀 1%",
+        "desc_ko": "진정"
+      }
+    ],
+    "steps": [
+      "فقط شب‌ها، مقدار کمی (به اندازهٔ یک نخود کوچک) روی صورت یا جای مورد نظر بزنید.",
+      "تازه‌کارها: دو هفتهٔ اول یک شب در میان.",
+      "حتماً صبح‌ها ضدآفتاب بزنید."
+    ],
+    "steps_en": [
+      "At night only, apply a small amount (a small pea) to the face or target area.",
+      "New to retinal: every other night for the first two weeks.",
+      "Always wear sunscreen in the morning."
+    ],
+    "steps_ko": [
+      "저녁에만 소량을 얼굴 또는 원하는 부위에 바르세요.",
+      "처음이라면 2주간 이틀에 한 번.",
+      "아침에는 꼭 선크림을 바르세요."
+    ],
+    "keywords": [
+      "سلیمکس",
+      "سلیماکس",
+      "celimax",
+      "رتینال",
+      "رتینول",
+      "رتینال شات",
+      "بوستر",
+      "ضد چروک",
+      "ماتریکسیل"
+    ],
+    "image": "/products/celimax-retinal-shot-tightening-booster.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
+  },
+  {
+    "slug": "numbuzin-no9-nad-bio-lifting-sil-essence",
+    "name": "اسنس لیفتینگ NAD+ شمارهٔ ۹ نامبوزین",
+    "name_en": "No.9 NAD+ Bio Lifting-sil Essence",
+    "name_ko": "넘버즈인 9번 NAD+ 바이오 리프팅실 에센스",
+    "brand": "numbuzin",
+    "brand_fa": "نامبوزین",
+    "type": "serum",
+    "skin": [
+      "dry",
+      "combination",
+      "oily",
+      "sensitive"
+    ],
+    "price": 1420,
+    "size": "50 ml",
+    "bestseller": false,
+    "short": "اسنس با NAD+ و ۵۰ پپتید برای پوستی سفت‌تر و پرتر.",
+    "short_en": "NAD+ and 50-peptide essence for firmer, plumper-looking skin.",
+    "short_ko": "NAD+와 50가지 펩타이드의 탄력 에센스.",
+    "about": "اسنس شمارهٔ ۹ نامبوزین با NAD+ و ۵۰ نوع پپتید برای پوستی سفت‌تر، پرتر و شاداب‌تر ساخته شده است. آدنوزین، نیاسینامید، هیالورونیک اسید و عصارهٔ قارچ ترمیلا هم دارد. بافتش ابریشمی و کشسان است، زود جذب می‌شود، چسبناک نیست و عطر ندارد.",
+    "about_en": "numbuzin No.9 Essence combines NAD+ and 50 peptides for firmer, plumper, livelier-looking skin, with adenosine, niacinamide, hyaluronic acid and tremella mushroom extract. Its silky, stretchy texture absorbs fast without stickiness and is fragrance-free.",
+    "about_ko": "넘버즈인 9번 에센스는 NAD+와 50가지 펩타이드로 탄력 있고 탱탱한 피부를 위해 만들어졌습니다. 아데노신, 나이아신아마이드, 히알루론산, 흰목이버섯 추출물도 담겼습니다. 실키한 제형이 끈적임 없이 빠르게 흡수되며 무향입니다.",
+    "benefits": [
+      "پوست سفت‌تر و پرتر به نظر می‌رسد.",
+      "رطوبت و شادابی بدون چسبندگی.",
+      "بدون عطر."
+    ],
+    "benefits_en": [
+      "Firmer, plumper-looking skin.",
+      "Hydration and glow without stickiness.",
+      "Fragrance-free."
+    ],
+    "benefits_ko": [
+      "탄력 있고 탱탱한 피부.",
+      "끈적임 없는 수분과 생기.",
+      "무향."
+    ],
+    "keyIngredients": [
+      {
+        "name": "NAD+",
+        "desc": "شادابی و سفتی پوست",
+        "name_en": "NAD+",
+        "desc_en": "Vitality and firmness",
+        "name_ko": "NAD+",
+        "desc_ko": "생기와 탄력"
+      },
+      {
+        "name": "۵۰ نوع پپتید",
+        "desc": "کشسانی و بافت بهتر پوست",
+        "name_en": "50 Peptides",
+        "desc_en": "Elasticity and texture",
+        "name_ko": "50가지 펩타이드",
+        "desc_ko": "탄력과 피부결"
+      },
+      {
+        "name": "آدنوزین",
+        "desc": "صافی پوست",
+        "name_en": "Adenosine",
+        "desc_en": "Smoothness",
+        "name_ko": "아데노신",
+        "desc_ko": "매끈함"
+      }
+    ],
+    "steps": [
+      "صبح و شب بعد از تونر، مقدار مناسب روی صورت بزنید.",
+      "با ماساژ رو به بالا و ضربه‌های آرام جذب کنید.",
+      "بعد کرم بزنید."
+    ],
+    "steps_en": [
+      "Morning and night after toner, apply to the face.",
+      "Massage upward and pat to absorb.",
+      "Follow with cream."
+    ],
+    "steps_ko": [
+      "아침저녁 토너 후 얼굴에 바르세요.",
+      "위쪽으로 마사지하며 두드려 흡수시키세요.",
+      "이후 크림을 바르세요."
+    ],
+    "keywords": [
+      "نامبوزین",
+      "نومبوزین",
+      "numbuzin",
+      "شماره 9",
+      "نمبر 9",
+      "NAD",
+      "پپتید",
+      "اسنس",
+      "لیفتینگ",
+      "ضد چروک"
+    ],
+    "image": "/products/numbuzin-no9-nad-bio-lifting-sil-essence.jpg",
     "fullIngredients": "",
     "fullIngredients_en": ""
   }

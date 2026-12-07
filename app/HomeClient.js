@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/ProductCard";
+import SkinShop from "@/components/SkinShop";
 import SectionTitle from "@/components/SectionTitle";
 import HeroVideo from "@/components/HeroVideo";
 import Icon from "@/components/Icons";
@@ -178,6 +179,15 @@ export default function HomeClient() {
               ),
             }))}
           />
+        </div>
+      </section>
+
+      <section className="section" id="skin-shop">
+        <div className="container">
+          <SectionTitle center kicker={t("home.skinKicker")}>
+            {t("home.skin")}
+          </SectionTitle>
+          <SkinShop />
         </div>
       </section>
 

@@ -131,7 +131,7 @@ export default function ProductClient({ slug }) {
           </div>
           <div>
             <span>{t("p.origin")}</span>
-            <strong>{t("p.korea")}</strong>
+            <strong>{product.origin === "usa" ? t("p.usa") : t("p.korea")}</strong>
           </div>
         </div>
       </section>

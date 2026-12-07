@@ -2,13 +2,14 @@
 import Link from "next/link";
 import { useLang } from "@/components/LangProvider";
 import SectionTitle from "@/components/SectionTitle";
+import SkinShop from "@/components/SkinShop";
 import { getAllProducts, usedTypes, catPhoto, num } from "@/lib/products";
 
 const T = { fa: "دسته‌بندی‌ها", en: "Categories", ko: "카테고리" };
 const N = { fa: "محصول", en: "products", ko: "개 상품" };
 
 export default function CategoriesClient() {
-  const { lang, types } = useLang();
+  const { lang, types, t } = useLang();
   const all = getAllProducts();
   return (
     <div className="container page">
@@ -23,6 +24,10 @@ export default function CategoriesClient() {
             </small>
           </Link>
         ))}
+      </div>
+      <div style={{ marginTop: 32 }}>
+        <SectionTitle center>{t("home.skin")}</SectionTitle>
+        <SkinShop />
       </div>
     </div>
   );
