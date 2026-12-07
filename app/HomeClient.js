@@ -95,6 +95,10 @@ export default function HomeClient() {
     { v: "hero6", href: "/categories", en: "K-Beauty", label: { fa: "مراقبت پوست به سبک کره‌ای", en: "Korean-style skincare", ko: "한국식 스킨케어" } },
   ].map((x) => ({ ...x, p: getAllProducts().find((p) => p.slug === x.slug) }));
   const [slide, setSlide] = useState(0);
+  // start on a random video each visit so people see all of them
+  useEffect(() => {
+    setSlide(Math.floor(Math.random() * slides.length));
+  }, [slides.length]);
   const [ending, setEnding] = useState(false);
   const vids = useRef([]);
   useEffect(() => {
