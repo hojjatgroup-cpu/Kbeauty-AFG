@@ -2680,5 +2680,90 @@
     "image": "/products/numbuzin-no9-nad-bio-lifting-sil-essence.jpg",
     "fullIngredients": "",
     "fullIngredients_en": ""
+  },
+  {
+    "slug": "cerave-hydrating-cleanser",
+    "name": "شویندهٔ کرمی آبرسان سراوی مناسب پوست خشک",
+    "name_en": "Hydrating Cleanser",
+    "name_ko": "세라비 하이드레이팅 클렌저",
+    "brand": "CeraVe",
+    "brand_fa": "سراوی",
+    "type": "cleanser",
+    "skin": [
+      "dry",
+      "sensitive"
+    ],
+    "price": 1390,
+    "size": "236 ml",
+    "bestseller": false,
+    "origin": "usa",
+    "short": "شویندهٔ کرمی و ملایم با سرامید و هیالورونیک اسید، بدون عطر.",
+    "short_en": "Gentle creamy cleanser with ceramides and hyaluronic acid, fragrance-free.",
+    "short_ko": "세라마이드와 히알루론산의 순한 크림 클렌저, 무향.",
+    "about": "شویندهٔ آبرسان سراوی یک شویندهٔ کرمی و ملایم برای پوست نرمال تا خشک است. پوست صورت و بدن را تمیز می‌کند و همزمان رطوبت می‌دهد، بی آنکه پوست را خشک و کشیده کند. ۳ سرامید ضروری و هیالورونیک اسید دارد و بدون عطر است.",
+    "about_en": "CeraVe Hydrating Cleanser is a gentle, creamy cleanser for normal to dry skin. It cleanses face and body while adding moisture, without leaving skin tight. With 3 essential ceramides and hyaluronic acid, fragrance-free.",
+    "about_ko": "세라비 하이드레이팅 클렌저는 중성~건성 피부를 위한 순한 크림 클렌저입니다. 얼굴과 몸을 당김 없이 촉촉하게 세안합니다. 3가지 필수 세라마이드와 히알루론산 함유, 무향.",
+    "benefits": [
+      "تمیز می‌کند و همزمان رطوبت می‌دهد.",
+      "بعد از شستن پوست خشک و کشیده نمی‌شود.",
+      "بدون عطر؛ برای صورت و بدن."
+    ],
+    "benefits_en": [
+      "Cleanses while hydrating.",
+      "No dry, tight feeling after washing.",
+      "Fragrance-free; for face and body."
+    ],
+    "benefits_ko": [
+      "세안과 보습을 동시에.",
+      "세안 후 당김 없이.",
+      "무향, 얼굴·바디용."
+    ],
+    "keyIngredients": [
+      {
+        "name": "۳ سرامید ضروری",
+        "desc": "حس نرمی و حفظ رطوبت",
+        "name_en": "3 Essential Ceramides",
+        "desc_en": "Softness and moisture",
+        "name_ko": "3가지 필수 세라마이드",
+        "desc_ko": "보습과 장벽 케어"
+      },
+      {
+        "name": "هیالورونیک اسید",
+        "desc": "رطوبت",
+        "name_en": "Hyaluronic Acid",
+        "desc_en": "Hydration",
+        "name_ko": "히알루론산",
+        "desc_ko": "수분"
+      }
+    ],
+    "steps": [
+      "صبح و شب روی پوست مرطوب ماساژ دهید.",
+      "کف زیادی نمی‌دهد؛ طبیعی است.",
+      "با آب ولرم بشویید."
+    ],
+    "steps_en": [
+      "Massage onto damp skin morning and night.",
+      "It does not foam much — that is normal.",
+      "Rinse with lukewarm water."
+    ],
+    "steps_ko": [
+      "아침저녁 젖은 피부에 마사지하세요.",
+      "거품이 적은 것은 정상입니다.",
+      "미온수로 헹구세요."
+    ],
+    "keywords": [
+      "سراوی",
+      "سراوه",
+      "سیراوی",
+      "cerave",
+      "شوینده",
+      "هیدریتینگ",
+      "آبرسان",
+      "پوست خشک",
+      "شوینده کرمی"
+    ],
+    "image": "/products/cerave-hydrating-cleanser.jpg",
+    "fullIngredients": "",
+    "fullIngredients_en": ""
   }
 ]
