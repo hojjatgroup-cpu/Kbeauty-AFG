@@ -13,7 +13,7 @@ export async function generateMetadata({ params }) {
   if (!p) return { title: "K Beauty AFG" };
   const title = (p.seoTitle && p.seoTitle.fa) || p.title.fa;
   return {
-    title: `${title} | K Beauty AFG`,
+    title,
     description: p.excerpt.fa,
     keywords: p.keywords,
     alternates: { canonical: `${SITE}/blog/${p.slug}/` },
