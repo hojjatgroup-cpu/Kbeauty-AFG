@@ -74,13 +74,14 @@ main { min-height: 60vh; position: relative; z-index: 1; }
 
 /* Section titles */
 .stitle { margin-bottom: 22px; }
-.stitle h2 { font-size: 22px; font-weight: 200; display: flex; align-items: center; gap: 10px; }
-.stitle h2::before { content: ""; width: 2px; height: 20px; background: var(--accent); border-radius: 2px; flex-shrink: 0; }
+.stitle h1, .stitle h2 { font-size: 22px; font-weight: 200; display: flex; align-items: center; gap: 10px; }
+.stitle h1::before, .stitle h2::before { content: ""; width: 2px; height: 20px; background: var(--accent); border-radius: 2px; flex-shrink: 0; }
 .stitle p { color: var(--muted); margin-top: 4px; font-size: 13.5px; }
 .stitle-center { text-align: center; }
-.stitle-center h2 { justify-content: center; flex-direction: column; gap: 6px; font-size: 24px; }
-.stitle-center h2::before { display: none; }
-.stitle-center h2::after { content: ""; width: 36px; height: 1px; background: var(--accent); }
+.stitle-center h1, .stitle-center h2 { justify-content: center; flex-direction: column; gap: 6px; font-size: 24px; }
+.stitle-center h1::before, .stitle-center h2::before { display: none; }
+.stitle-center h1::after, .stitle-center h2::after { content: ""; width: 36px; height: 1px; background: var(--accent); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .section-head { display: flex; justify-content: space-between; align-items: center; }
 
 /* Buttons */

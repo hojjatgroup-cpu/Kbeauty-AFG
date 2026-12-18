@@ -125,6 +125,7 @@ export default function HomeClient() {
   return (
     <div className="home-cream lx-home">
       <div className="container">
+        <h1 className="sr-only">{ABOUT[lang]?.h || ABOUT.fa.h}</h1>
         <form
           className="lx-search glass-lux"
           onSubmit={(e) => {
