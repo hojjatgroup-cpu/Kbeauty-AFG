@@ -10,13 +10,16 @@ export async function generateMetadata({ params }) {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) return {};
-  const title = `${p.name} ${p.brand}${p.name_en ? ` | ${p.name_en}` : ""}`;
-  const description = `${p.short} قیمت: ${p.price.toLocaleString("fa-AF")} افغانی. ${p.origin === "usa" ? "محصول اورجینال و اصل" : "محصول اورجینال و اصل کوریایی (کره‌ای)"}، ارسال به همهٔ ولایات افغانستان.`;
+  const title = p.seoTitle || p.name;
+  const description = p.seoDescription || p.short || p.name;
+  const url = `/product/${p.slug}/`;
+  const images = p.image ? [{ url: p.image, width: 720, height: 720, alt: title }] : [];
   return {
     title,
     description,
-    alternates: { canonical: `/product/${p.slug}/` },
-    openGraph: { type: "website", title, description, url: `/product/${p.slug}/`, images: p.image ? [{ url: p.image, width: 720, height: 720, alt: title }] : undefined },
+    alternates: { canonical: url },
+    openGraph: { type: "website", siteName: "K Beauty AFG", title, description, url, images },
+    twitter: { card: "summary_large_image", title, description, images: p.image ? [p.image] : [] },
   };
 }
 
@@ -28,7 +31,7 @@ function productLd(p) {
     name: `${p.brand} ${p.name_en || p.name}`,
     alternateName: p.name,
     image: p.image ? [`${SITE}${p.image}`] : undefined,
-    description: p.short,
+    description: p.seoDescription || p.short,
     brand: { "@type": "Brand", name: p.brand },
     sku: p.slug,
     offers: {
