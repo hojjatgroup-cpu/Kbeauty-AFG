@@ -60,7 +60,7 @@ export default function SkinTest() {
     const [q, opts] = questions[step];
     return (
       <div className="quiz">
-        <SectionTitle center sub={t("quiz.sub")}>
+        <SectionTitle as="h1" center sub={t("quiz.sub")}>
           {t("quiz.title")}
         </SectionTitle>
         <div className="progress">

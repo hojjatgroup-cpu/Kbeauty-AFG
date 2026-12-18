@@ -26,6 +26,15 @@ function Select({ label, allLabel, options, value, onChange }) {
   );
 }
 
+export function ShopHeading() {
+  const { t } = useLang();
+  return (
+    <SectionTitle as="h1" center sub={t("shop.sub")}>
+      {t("shop.title")}
+    </SectionTitle>
+  );
+}
+
 export default function ShopClient() {
   const params = useSearchParams();
   const { t, lang, skins, types } = useLang();
@@ -54,10 +63,6 @@ export default function ShopClient() {
 
   return (
     <>
-      <SectionTitle as="h1" center sub={t("shop.sub")}>
-        {t("shop.title")}
-      </SectionTitle>
-
       <div className="filters">
         <label className="search glass">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6">

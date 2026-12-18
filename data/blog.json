@@ -687,7 +687,7 @@
     "cover": "/blog/mothers-day-gift.jpg",
     "readMin": 5,
     "seoTitle": {
-      "fa": "هدیهٔ روز مادر: ۵ محصول مراقبت پوست کره‌ای که هر مادری دوست دارد | با ۱۰٪ تخفیف",
+      "fa": "هدیهٔ روز مادر: ۵ محصول مراقبت پوست کره‌ای که هر مادری دوست دارد",
       "en": "Mother's Day gift ideas: 5 Korean skincare products every mom will love"
     },
     "keywords": [
@@ -703,9 +703,9 @@
     "cta": {
       "href": "/shop",
       "label": {
-        "fa": "خرید هدیه با کد MOTHERDAY",
-        "en": "Shop gifts with code MOTHERDAY",
-        "ko": "MOTHERDAY 코드로 선물 쇼핑"
+        "fa": "خرید هدیه با کد KBEAUTY10",
+        "en": "Shop gifts — 10% off your first order",
+        "ko": "첫 구매 10% 할인으로 선물 쇼핑"
       }
     },
     "title": {
@@ -714,9 +714,9 @@
       "ko": "어머니의 날 선물: 모든 엄마가 좋아할 한국 스킨케어 5가지"
     },
     "excerpt": {
-      "fa": "دنبال هدیه‌ای هستی که مادرت هر روز از آن استفاده کند؟ این ۵ محصول اورجینال کره‌ای را ببین؛ تا ۲ دسامبر با کد MOTHERDAY ده درصد تخفیف.",
-      "en": "Looking for a gift your mom will use every day? See these 5 authentic Korean products — 10% off with code MOTHERDAY until 2 December.",
-      "ko": "엄마가 매일 쓸 선물을 찾고 있나요? 정품 한국 제품 5가지 — 12월 2일까지 MOTHERDAY 코드로 10% 할인."
+      "fa": "دنبال هدیه‌ای هستی که مادرت هر روز از آن استفاده کند؟ این ۵ محصول اورجینال کره‌ای را ببین و با کد KBEAUTY10 برای خرید اولت ۱۰٪ تخفیف بگیر.",
+      "en": "Looking for a gift your mom will use every day? Explore these five authentic Korean products and get 10% off your first order with code KBEAUTY10.",
+      "ko": "엄마가 매일 쓸 선물을 찾고 있나요? 정품 한국 제품 5가지를 살펴보고 KBEAUTY10 코드로 첫 주문 10% 할인을 받으세요."
     },
     "body": {
       "fa": [
@@ -765,10 +765,10 @@
           ]
         },
         {
-          "h": "۱۰٪ تخفیف روز مادر"
+          "h": "۱۰٪ تخفیف برای خرید اول"
         },
         {
-          "p": "تا آخر روز ۲ دسامبر، با کد MOTHERDAY روی همهٔ محصولات ۱۰٪ تخفیف بگیر. کد را در سبد خرید وارد کن؛ تخفیف روی محصولات اعمال می‌شود. پرداخت هنگام تحویل است و به همهٔ ولایات ارسال داریم."
+          "p": "برای خرید اولت با کد KBEAUTY10، روی محصولات ۱۰٪ تخفیف بگیر. پرداخت هنگام تحویل است و سفارش به همهٔ ولایات افغانستان ارسال می‌شود."
         },
         {
           "p": "اگر برای انتخاب هدیه کمک لازم داری، در اینستاگرام به ما پیام بده؛ با توجه به نوع پوست و سن مادرت، رایگان راهنمایی‌ات می‌کنیم."
@@ -820,10 +820,10 @@
           ]
         },
         {
-          "h": "10% off for Mother's Day"
+          "h": "10% off your first order"
         },
         {
-          "p": "Until the end of 2 December, use code MOTHERDAY for 10% off all products. Enter it in your bag; the discount applies to products. Cash on delivery, shipping to every province."
+          "p": "Use code KBEAUTY10 for 10% off your first order. Cash on delivery, with shipping to every province in Afghanistan."
         },
         {
           "p": "Need help choosing? Message us on Instagram and we'll suggest the right gift for your mom's skin, for free."

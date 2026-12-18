@@ -1,6 +1,12 @@
 import Link from "next/link";
 import { T } from "@/components/LangProvider";
 
+export const metadata = {
+  title: "صفحه پیدا نشد",
+  description: "صفحهٔ درخواستی پیدا نشد. از اینجا می‌توانید به فروشگاه K Beauty AFG برگردید.",
+  robots: { index: false, follow: true },
+};
+
 export default function NotFound() {
   return (
     <div className="container empty" style={{ paddingTop: 60 }}>
