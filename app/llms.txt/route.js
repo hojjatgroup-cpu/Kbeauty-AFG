@@ -2,6 +2,7 @@
 import products from "@/data/products.json";
 import brands from "@/data/brands.json";
 import posts from "@/data/blog.json";
+import { brandHref } from "@/lib/collections";
 import site from "@/data/site.json";
 
 export const dynamic = "force-static";
@@ -26,7 +27,7 @@ export function GET() {
     "",
     "## Brands",
     "",
-    ...brands.map((b) => `- [${b.name}](${SITE}/shop/?brand=${b.slug})`),
+    ...brands.map((b) => `- [${b.name}](${SITE}${brandHref(b.slug)})`),
     "",
   ];
   for (const [type, list] of Object.entries(groups)) {

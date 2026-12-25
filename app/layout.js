@@ -22,7 +22,7 @@ const modam = localFont({
 
 const SITE = "https://kbeautyaf.com";
 const DESC =
-  "کی بیوتی افغانستان (K Beauty AFG)، فروشگاه آنلاین محصولات اورجینال کوریایی (کره‌ای) در افغانستان: ضدآفتاب، سرم، کرم، تونر و ماسک از برندهای Anua، COSRX، Beauty of Joseon، SKIN1004 و Torriden. ارسال به همهٔ ولایات و پرداخت هنگام تحویل.";
+  "کی بیوتی افغانستان (K Beauty AFG)، فروشگاه آنلاین محصولات اورجینال کوریایی (کره‌ای) در افغانستان: ضدآفتاب، سرم، کرم، تونر و شوینده از برندهای Anua، COSRX، Beauty of Joseon، SKIN1004 و Torriden. ارسال به همهٔ ولایات و پرداخت هنگام تحویل.";
 
 export const metadata = {
   metadataBase: new URL(SITE),

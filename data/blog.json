@@ -5,7 +5,7 @@
     "cover": "/blog/sunscreen.jpg",
     "readMin": 4,
     "cta": {
-      "href": "/shop?type=sunscreen",
+      "href": "/category/sunscreen/",
       "label": {
         "fa": "دیدن ضدآفتاب‌ها",
         "en": "Shop sunscreens",
@@ -529,7 +529,7 @@
       "Korean skincare winter"
     ],
     "cta": {
-      "href": "/shop?type=cream",
+      "href": "/category/cream/",
       "label": {
         "fa": "دیدن کرم‌های مرطوب‌کننده",
         "en": "Shop moisturizers",

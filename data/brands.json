@@ -3,6 +3,9 @@
     "slug": "anua",
     "name": "Anua",
     "name_fa": "انوا",
+    "aliases_fa": [
+      "آنوا"
+    ],
     "logo": "/brands/anua.jpg",
     "match": [
       "Anua"

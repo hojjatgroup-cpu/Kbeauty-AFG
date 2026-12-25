@@ -1,5 +1,6 @@
 "use client";
 
+import { categoryHref } from "@/lib/collections";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import ProductCard from "@/components/ProductCard";
@@ -20,7 +21,7 @@ const ABOUT = {
     h: "کی بیوتی افغانستان؛ محصولات اورجینال کوریایی (کره‌ای) در افغانستان",
     p: [
       "K Beauty AFG (کی بیوتی افغانستان) فروشگاه آنلاین محصولات اورجینال کوریایی و کره‌ای مراقبت پوست در افغانستان است. همهٔ محصولات اصل هستند و مستقیم از کوریای جنوبی (کره جنوبی) تهیه می‌شوند؛ اصل بودن‌شان قابل بررسی است.",
-      "از ضدآفتاب و سرم تا کرم، تونر، شوینده و ماسک کوریایی، از برندهای معتبر کره‌ای مثل Anua، COSRX، Beauty of Joseon، SKIN1004، Torriden و medicube. سفارش به همهٔ ولایات افغانستان ارسال می‌شود و پرداخت هنگام تحویل است.",
+      "از ضدآفتاب و سرم تا کرم، تونر و شویندهٔ کوریایی، از برندهای معتبر کره‌ای مثل Anua، COSRX، Beauty of Joseon، SKIN1004، Torriden و medicube. سفارش به همهٔ ولایات افغانستان ارسال می‌شود و پرداخت هنگام تحویل است.",
     ],
     more: "بررسی اورجینال بودن محصولات",
   },
@@ -182,7 +183,7 @@ export default function HomeClient() {
 
         <nav className="lx-cats" aria-label={t("home.cat")}>
           {typeList.map(([key, label]) => (
-            <Link key={key} href={`/shop?type=${key}`}>
+            <Link key={key} href={categoryHref(key)}>
               <span className="lx-cat-ring glass-lux"><img src={catPhoto(key)} alt="" width="60" height="60" loading="lazy" /></span>
               {label}
             </Link>
