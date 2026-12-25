@@ -1356,3 +1356,11 @@ html[dir="rtl"] .pcard-brand { text-align: right; }
 .collection-text p + p { margin-top: 8px; }
 .collection-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
 .collection-links + .collection-links { margin-top: 12px; }
+
+/* Product page: English name under the title */
+.p-name-en { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+[dir="rtl"] .p-name-en { text-align: right; }
+.phero-info a.pcard-brand { display: block; }
+.specs div { gap: 16px; }
+.specs span { flex: none; }
+.specs strong { text-align: end; }

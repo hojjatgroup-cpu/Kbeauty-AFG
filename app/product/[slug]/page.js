@@ -3,7 +3,7 @@ import ProductClient from "./ProductClient";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbLd, categoryPages } from "@/lib/collections";
 import { TYPE_LABELS } from "@/lib/i18n";
-import { formatPrice, getAllProducts, getProduct, hasPrice } from "@/lib/products";
+import { formatPrice, getAllProducts, getProduct, hasPrice, fullNameEn } from "@/lib/products";
 
 export function generateStaticParams() {
   return getAllProducts().map((p) => ({ slug: p.slug }));
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }) {
   const url = `/product/${p.slug}/`;
   const images = p.image ? [{ url: p.image, width: 720, height: 720, alt: title }] : [];
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: { type: "website", siteName: "K Beauty AFG", title, description, url, images },
@@ -32,8 +32,8 @@ function productLd(p) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${p.brand} ${p.name_en || p.name}`,
-    alternateName: p.name,
+    name: fullNameEn(p),
+    alternateName: [p.name, ...(p.aka || [])],
     image: p.image ? [`${SITE}${p.image}`] : undefined,
     description: p.seoDescription || p.short,
     brand: { "@type": "Brand", name: p.brand },
