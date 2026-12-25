@@ -1,5 +1,7 @@
 import posts from "@/data/blog.json";
 import PostClient from "./PostClient";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd } from "@/lib/collections";
 
 const SITE = "https://kbeautyaf.com";
 
@@ -13,7 +15,7 @@ export async function generateMetadata({ params }) {
   if (!p) return { title: "K Beauty AFG" };
   const title = (p.seoTitle && p.seoTitle.fa) || p.title.fa;
   return {
-    title,
+    title: { absolute: title },
     description: p.excerpt.fa,
     keywords: p.keywords,
     alternates: { canonical: `${SITE}/blog/${p.slug}/` },
@@ -41,6 +43,7 @@ export default async function PostPage({ params }) {
   return (
     <>
       {ld && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />}
+      {p && <JsonLd data={breadcrumbLd([["خانه", "/"], ["دانستنی‌های پوست", "/blog/"], [p.title.fa, `/blog/${p.slug}/`]])} />}
       <PostClient slug={slug} />
     </>
   );
