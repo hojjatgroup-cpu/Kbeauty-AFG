@@ -887,6 +887,7 @@ html[dir="rtl"] .crumb::before { content: "› "; }
 .post p { margin: 0 0 10px; font-size: 14.5px; }
 .post ul { margin: 0 0 12px; padding-inline-start: 20px; font-size: 14.5px; }
 .post li { margin-bottom: 4px; }
+.post-links a { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 4px; }
 .post-cta { text-align: center; margin: 26px 0 6px; }
 .post-cta .btn { border-radius: 999px; padding: 12px 28px; }
 /* ---- Customer reviews ---- */

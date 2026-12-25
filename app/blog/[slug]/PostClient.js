@@ -31,6 +31,18 @@ export default function PostClient({ slug }) {
                 <li key={k}>{li}</li>
               ))}
             </ul>
+          ) : b.links ? (
+            <ul key={i} className="post-links">
+              {b.links.map((l) => (
+                <li key={l.href}>
+                  {l.href.startsWith("/") ? (
+                    <Link href={l.href}>{l.label}</Link>
+                  ) : (
+                    <a href={l.href} target="_blank" rel="noopener noreferrer">{l.label}</a>
+                  )}
+                </li>
+              ))}
+            </ul>
           ) : (
             <p key={i}>{b.p}</p>
           )
