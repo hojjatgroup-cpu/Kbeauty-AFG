@@ -2,8 +2,14 @@
 // Needs the secret RESEND_API_KEY (Pages → Settings → Variables and Secrets).
 // Customer confirmation emails also need MAIL_FROM on a verified domain, e.g. "K Beauty AFG <order@kbeautyaf.com>".
 // Every order is also kept in the COUPONS KV store as a backup, when that binding exists.
+// The browser only says which products, how many and which code: prices, discount, delivery fee
+// and the order code are always worked out here.
 import site from "../../data/site.json";
-import { sessionUser, saveUser } from "./_auth.js";
+import { getProduct, formatPrice } from "../../lib/products.js";
+import { checkCoupon, cleanCode } from "../../lib/promo.js";
+import { LANGS, translate } from "../../lib/i18n.js";
+import { MAX_QTY, deliveryOptions, itemLines, orderText, orderTotals, totalText } from "../../lib/order.js";
+import { sessionUser, saveUser, cleanEmail, validEmail } from "./_auth.js";
 
 const FROM = "K Beauty AFG <order@kbeautyaf.com>";
 
@@ -102,17 +108,108 @@ async function send(env, msg) {
   if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 160)}`);
 }
 
-export async function onRequestPost({ request, env }) {
-  let p;
-  try {
-    p = await request.json();
-  } catch {
-    return json({ success: "false", message: "bad request" }, 400);
-  }
+const HOUR = 3600;
+// Many customers in Afghanistan share one mobile-network address, so the per-address limit is generous.
+const LIMITS = { ip: [30, HOUR], phone: [5, HOUR], mail: [3, 24 * HOUR] };
 
-  if (env.COUPONS && p.order_id) {
+// Counts one use and says if it is over the limit. KV is not exact, so this slows abuse rather than
+// stopping it to the last request. If storage fails, the order goes through.
+async function overLimit(env, kind, id) {
+  if (!env.COUPONS || !id) return false;
+  const [max, seconds] = LIMITS[kind];
+  const key = `rl:${kind}:${id}:${Math.floor(Date.now() / 1000 / seconds)}`;
+  try {
+    const n = Number((await env.COUPONS.get(key)) || 0);
+    if (n >= max) return true;
+    await env.COUPONS.put(key, String(n + 1), { expirationTtl: seconds * 2 });
+  } catch {}
+  return false;
+}
+
+const latinDigits = (s) =>
+  String(s).replace(/[۰-۹]/g, (c) => "۰۱۲۳۴۵۶۷۸۹".indexOf(c)).replace(/[٠-٩]/g, (c) => "٠١٢٣٤٥٦٧٨٩".indexOf(c));
+// Afghan numbers: 07xx…, 0093 7xx…, +93 7xx… → keep the last 9 digits
+const phoneKey = (p) => p.replace(/\D/g, "").slice(-9);
+const line = (v, max) => (typeof v === "string" ? v : "").replace(/\s+/g, " ").trim().slice(0, max);
+
+function makeOrderId() {
+  const day = new Date(Date.now() + 4.5 * HOUR * 1000).toISOString().slice(2, 10).replace(/-/g, ""); // Kabul date
+  const abc = "23456789ABCDEFGHJKLMNPQRSTUVWXYZ"; // 32 characters, no look-alikes
+  return `KB-${day}-${[...crypto.getRandomValues(new Uint8Array(6))].map((b) => abc[b % 32]).join("")}`;
+}
+
+// [{ slug, qty }] → [{ product, qty }], or null when anything is off
+function readItems(lines) {
+  if (!Array.isArray(lines) || !lines.length || lines.length > 100) return null;
+  const rows = [];
+  for (const l of lines) {
+    const product = l && getProduct(l.slug);
+    if (!product || !Number.isInteger(l.qty) || l.qty < 1 || l.qty > MAX_QTY) return null;
+    if (rows.some((r) => r.product === product)) return null;
+    rows.push({ product, qty: l.qty });
+  }
+  return rows;
+}
+
+const fail = (reason, status, extra) => json({ success: "false", reason, message: reason, ...extra }, status);
+
+export async function onRequestPost({ request, env }) {
+  let b;
+  try {
+    b = await request.json();
+  } catch {}
+  if (!b || typeof b !== "object") return fail("bad", 400);
+
+  const lang = LANGS.includes(b.language) ? b.language : "fa";
+  const rows = readItems(b.lines);
+  const place = deliveryOptions(lang).find((o) => o.value === b.province_key);
+  const name = line(b.name, 80);
+  const phone = line(latinDigits(b.phone ?? ""), 30);
+  const address = line(b.address, 300);
+  const email = validEmail(line(b.email, 254)) ? line(b.email, 254) : "";
+  if (!rows || !place || !name || !address || phone.replace(/\D/g, "").length < 7) return fail("bad", 400);
+
+  const soldOut = rows.find((r) => r.product.inStock === false);
+  if (soldOut) return fail("soldout", 409, { slug: soldOut.product.slug });
+
+  let coupon = null;
+  if (b.coupon) {
+    const code = cleanCode(b.coupon);
+    const r = checkCoupon(code);
+    if (!r.ok) return fail("coupon", 409);
+    coupon = { code, percent: r.percent, first: r.firstOrderOnly };
+  }
+  const totals = orderTotals(rows, coupon ? coupon.percent : 0, place.fee);
+  // the customer must never be charged a total they did not see (e.g. a page left open during a price change)
+  if (b.expected_total !== totals.total) return fail("changed", 409);
+
+  // Limits come before the code lookup, so nobody can test phone numbers in bulk
+  if (await overLimit(env, "ip", request.headers.get("cf-connecting-ip"))) return fail("limit", 429);
+  if (await overLimit(env, "phone", phoneKey(phone))) return fail("limit", 429);
+
+  const usedKey = `first:${phoneKey(phone)}`;
+  if (coupon && coupon.first && env.COUPONS && (await env.COUPONS.get(usedKey))) return fail("coupon_used", 409);
+
+  const id = makeOrderId();
+  const p = {
+    order_id: id,
+    name,
+    phone,
+    province: place.label,
+    address,
+    email: email || undefined,
+    items: itemLines(rows, lang).join("\n"),
+    subtotal: formatPrice(totals.subtotal, lang),
+    coupon: coupon ? `${coupon.code} (${coupon.percent}%)` : "-",
+    discount: coupon ? `-${formatPrice(totals.discount, lang)}` : "-",
+    shipping: formatPrice(totals.shipFee, lang),
+    total: totalText(totals, lang),
+    language: lang,
+  };
+
+  if (env.COUPONS) {
     try {
-      await env.COUPONS.put(`order:${p.order_id}`, JSON.stringify({ ...p, _autoresponse: undefined, at: new Date().toISOString() }));
+      await env.COUPONS.put(`order:${id}`, JSON.stringify({ ...p, province_key: place.value, at: new Date().toISOString() }));
     } catch {}
   }
 
@@ -120,9 +217,9 @@ export async function onRequestPost({ request, env }) {
 
   const owner = {
     to: [site.orderEmail],
-    subject: p._subject || `سفارش جدید ${p.order_id || ""}`,
+    subject: `سفارش جدید ${id} — K Beauty AFG`,
     html: table(p),
-    reply_to: p.email || undefined,
+    reply_to: email || undefined,
   };
   try {
     await send(env, { from: FROM, ...owner });
@@ -135,15 +232,30 @@ export async function onRequestPost({ request, env }) {
     }
   }
 
+  // the first-order code is spent only once the order has really gone through
+  if (coupon && coupon.first && env.COUPONS) {
+    try {
+      await env.COUPONS.put(usedKey, JSON.stringify({ order: id, at: new Date().toISOString() }));
+    } catch {}
+  }
+
   // confirmation to the customer (only possible with a verified domain sender)
-  if (p.email && p._autoresponse) {
+  if (email && !(await overLimit(env, "mail", cleanEmail(email)))) {
     try {
       await send(env, {
         from: FROM,
-        to: [p.email],
-        subject: `${(T[p.language] || T.fa).subj} — ${p.order_id || "K Beauty AFG"}`,
+        to: [email],
+        subject: `${T[lang].subj} — ${id}`,
         html: customerHtml(p),
-        text: p._autoresponse,
+        text: [
+          translate(lang, "cart.mailHello", { name }),
+          translate(lang, "cart.mailGot"),
+          "",
+          orderText({ id, rows, totals, coupon, customer: { name, phone, province: place.label, address, email }, lang }),
+          "",
+          translate(lang, "cart.mailWait"),
+          "K Beauty AFG — instagram.com/" + site.instagram,
+        ].join("\n"),
         reply_to: "support@kbeautyaf.com",
       });
     } catch {}
@@ -152,13 +264,10 @@ export async function onRequestPost({ request, env }) {
   try {
     const u = await sessionUser(env, request);
     if (u) {
-      u.orders = [{ id: p.order_id, date: new Date().toISOString(), items: p.items, total: p.total }, ...(u.orders || [])].slice(0, 50);
-      if (p.name) u.name = p.name;
-      if (p.phone) u.phone = p.phone;
-      if (p.province_key) u.province = p.province_key;
-      if (p.address) u.address = p.address;
+      u.orders = [{ id, date: new Date().toISOString(), items: p.items, total: p.total }, ...(u.orders || [])].slice(0, 50);
+      Object.assign(u, { name, phone, province: place.value, address });
       await saveUser(env, u);
     }
   } catch {}
-  return json({ success: "true" });
+  return json({ success: "true", order_id: id });
 }
