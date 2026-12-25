@@ -9,7 +9,8 @@ import ShareButtons from "@/components/ShareButtons";
 import site from "@/data/site.json";
 import SectionTitle from "@/components/SectionTitle";
 import { useLang } from "@/components/LangProvider";
-import { getProduct, getRelated, formatPrice, num, discountPercent } from "@/lib/products";
+import { getProduct, getRelated, formatPrice, num, discountPercent, fullNameEn } from "@/lib/products";
+import { brandHrefByName, categoryHref } from "@/lib/collections";
 import { pf } from "@/lib/i18n";
 
 export default function ProductClient({ slug }) {
@@ -26,7 +27,7 @@ export default function ProductClient({ slug }) {
     <div className="container page">
       <div className="breadcrumb">
         <Link href="/">{t("p.home")}</Link> / <Link href="/shop">{t("nav.shop")}</Link> /{" "}
-        <Link href={`/shop?type=${product.type}`}>{types[product.type]}</Link>
+        <Link href={categoryHref(product.type)}>{types[product.type]}</Link>
       </div>
 
       <section className="phero">
@@ -34,8 +35,9 @@ export default function ProductClient({ slug }) {
           <ProductImage product={product} large />
         </div>
         <div className="phero-info">
-          <div className="pcard-brand">{product.brand}</div>
+          <Link href={brandHrefByName(product.brand)} className="pcard-brand">{product.brand}</Link>
           <h1>{pf(product, "name", lang)}</h1>
+          {lang === "fa" && <p className="p-name-en" dir="ltr">{fullNameEn(product)}</p>}
           <p className="p-about">{pf(product, "about", lang) || pf(product, "short", lang)}</p>
           <div className="pills">
             {product.skin.map((s) => (
@@ -129,6 +131,12 @@ export default function ProductClient({ slug }) {
             <span>{t("p.category")}</span>
             <strong>{types[product.type]}</strong>
           </div>
+          {lang === "fa" && product.aka?.length > 0 && (
+            <div>
+              <span>نام‌های دیگر</span>
+              <strong>{product.aka.join("، ")}</strong>
+            </div>
+          )}
           <div>
             <span>{t("p.origin")}</span>
             <strong>{product.origin === "usa" ? t("p.usa") : t("p.korea")}</strong>

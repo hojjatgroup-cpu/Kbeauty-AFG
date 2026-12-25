@@ -1,6 +1,9 @@
 import { notFound } from "next/navigation";
 import ProductClient from "./ProductClient";
-import { getAllProducts, getProduct } from "@/lib/products";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbLd, categoryPages } from "@/lib/collections";
+import { TYPE_LABELS } from "@/lib/i18n";
+import { formatPrice, getAllProducts, getProduct, hasPrice, fullNameEn } from "@/lib/products";
 
 export function generateStaticParams() {
   return getAllProducts().map((p) => ({ slug: p.slug }));
@@ -11,11 +14,12 @@ export async function generateMetadata({ params }) {
   const p = getProduct(slug);
   if (!p) return {};
   const title = p.seoTitle || p.name;
-  const description = p.seoDescription || p.short || p.name;
+  const about = (p.seoDescription || p.short || p.name).replace(/[.\s]+$/, "");
+  const description = hasPrice(p.price) ? `${about}. قیمت: ${formatPrice(p.price)}، پرداخت هنگام تحویل.` : `${about}.`;
   const url = `/product/${p.slug}/`;
   const images = p.image ? [{ url: p.image, width: 720, height: 720, alt: title }] : [];
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: { canonical: url },
     openGraph: { type: "website", siteName: "K Beauty AFG", title, description, url, images },
@@ -28,8 +32,8 @@ function productLd(p) {
   return {
     "@context": "https://schema.org",
     "@type": "Product",
-    name: `${p.brand} ${p.name_en || p.name}`,
-    alternateName: p.name,
+    name: fullNameEn(p),
+    alternateName: [p.name, ...(p.aka || [])],
     image: p.image ? [`${SITE}${p.image}`] : undefined,
     description: p.seoDescription || p.short,
     brand: { "@type": "Brand", name: p.brand },
@@ -50,9 +54,13 @@ export default async function ProductPage({ params }) {
   const { slug } = await params;
   const p = getProduct(slug);
   if (!p) notFound();
+  const trail = [["خانه", "/"], ["محصولات", "/shop/"]];
+  if (categoryPages().includes(p.type)) trail.push([TYPE_LABELS.fa[p.type], `/category/${p.type}/`]);
+  trail.push([p.name, `/product/${p.slug}/`]);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productLd(p)) }} />
+      <JsonLd data={productLd(p)} />
+      <JsonLd data={breadcrumbLd(trail)} />
       <ProductClient slug={slug} />
     </>
   );

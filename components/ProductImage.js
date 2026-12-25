@@ -1,4 +1,4 @@
-import { TYPE_ICONS } from "@/lib/products";
+import { TYPE_ICONS, fullNameEn } from "@/lib/products";
 
 export default function ProductImage({ product, large = false }) {
   const cls = `pimg ${large ? "pimg-lg" : ""}`;
@@ -7,7 +7,7 @@ export default function ProductImage({ product, large = false }) {
       <div className={cls}>
         <img
           src={large ? product.image : product.image.replace("/products/", "/products/thumb/")}
-          alt={`${product.brand} ${product.name_en || product.name}`}
+          alt={`${product.name} | ${fullNameEn(product)}`}
           loading={large ? "eager" : "lazy"}
           decoding="async"
           width={large ? 720 : 420}

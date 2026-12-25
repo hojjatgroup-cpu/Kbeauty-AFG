@@ -1350,3 +1350,17 @@ html[dir="rtl"] .pcard-brand { text-align: right; }
 .lx-home .trust-ico svg { width: 17px; height: 17px; stroke-width: 1.4; }
 .lx-home .trust-item strong { font-size: 13px; font-weight: 700; line-height: 1.5; }
 .lx-home .trust-item span:not(.trust-ico) { font-size: 11px; color: #6a8488; line-height: 1.5; }
+
+/* Category and brand pages */
+.collection-text { max-width: 720px; margin: 0 auto 20px; text-align: center; color: var(--muted); font-size: 13.5px; line-height: 2.1; }
+.collection-text p + p { margin-top: 8px; }
+.collection-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 24px; }
+.collection-links + .collection-links { margin-top: 12px; }
+
+/* Product page: English name under the title */
+.p-name-en { font-size: 13px; color: var(--muted); margin: 0 0 6px; }
+[dir="rtl"] .p-name-en { text-align: right; }
+.phero-info a.pcard-brand { display: block; }
+.specs div { gap: 16px; }
+.specs span { flex: none; }
+.specs strong { text-align: end; }

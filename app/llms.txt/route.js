@@ -2,6 +2,8 @@
 import products from "@/data/products.json";
 import brands from "@/data/brands.json";
 import posts from "@/data/blog.json";
+import { fullNameEn } from "@/lib/products";
+import { brandHref } from "@/lib/collections";
 import site from "@/data/site.json";
 
 export const dynamic = "force-static";
@@ -26,14 +28,13 @@ export function GET() {
     "",
     "## Brands",
     "",
-    ...brands.map((b) => `- [${b.name}](${SITE}/shop/?brand=${b.slug})`),
+    ...brands.map((b) => `- [${b.name}](${SITE}${brandHref(b.slug)})`),
     "",
   ];
   for (const [type, list] of Object.entries(groups)) {
     lines.push(`## ${TYPE[type] || type}`, "");
     for (const p of list) {
-      const name = p.name_en || p.name;
-      const full = name.toLowerCase().startsWith(p.brand.toLowerCase()) ? name : `${p.brand} ${name}`;
+      const full = fullNameEn(p);
       const desc = (p.short_en || "").replace(/\s+/g, " ").trim();
       lines.push(`- [${full}](${SITE}/product/${p.slug}/): ${p.price} AFN${desc ? ". " + desc : ""}`);
     }

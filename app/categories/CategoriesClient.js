@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useLang } from "@/components/LangProvider";
 import SectionTitle from "@/components/SectionTitle";
 import SkinShop from "@/components/SkinShop";
+import { categoryHref } from "@/lib/collections";
 import { getAllProducts, usedTypes, catPhoto, num } from "@/lib/products";
 
 const T = { fa: "دسته‌بندی‌ها", en: "Categories", ko: "카테고리" };
@@ -16,7 +17,7 @@ export default function CategoriesClient() {
       <SectionTitle as="h1" center>{T[lang] || T.fa}</SectionTitle>
       <div className="tile-grid">
         {Object.entries(usedTypes(types)).map(([key, label]) => (
-          <Link key={key} href={`/shop?type=${key}`} className="tile">
+          <Link key={key} href={categoryHref(key)} className="tile">
             <img src={catPhoto(key)} alt={label} width="260" height="260" loading="lazy" />
             <span>{label}</span>
             <small>

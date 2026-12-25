@@ -2,10 +2,11 @@
 
 import Link from "next/link";
 import { useLang } from "./LangProvider";
+import { categoryPages } from "@/lib/collections";
 import site from "@/data/site.json";
 
 export default function Footer() {
-  const { t, lang } = useLang();
+  const { t, lang, types } = useLang();
   return (
     <footer className="footer">
       <div className="container footer-inner">
@@ -24,6 +25,13 @@ export default function Footer() {
           <Link href="/contact">{t("nav.contact")}</Link>
           <Link href="/privacy">{lang === "fa" ? "حریم خصوصی" : "Privacy"}</Link>
           <Link href="/terms">{lang === "fa" ? "شرایط استفاده" : "Terms"}</Link>
+        </div>
+        <div className="footer-links">
+          {categoryPages().map((type) => (
+            <Link key={type} href={`/category/${type}/`}>{types[type]}</Link>
+          ))}
+          <Link href="/categories/">{lang === "fa" ? "همهٔ دسته‌ها" : lang === "ko" ? "카테고리" : "All categories"}</Link>
+          <Link href="/brands/">{lang === "fa" ? "همهٔ برندها" : lang === "ko" ? "브랜드" : "All brands"}</Link>
         </div>
         <div style={{ display: "flex", gap: 10, justifyContent: "center", alignItems: "center" }}>
         <a className="round-btn insta" href={`https://instagram.com/${site.instagram}`} target="_blank" rel="noopener" aria-label="Instagram">

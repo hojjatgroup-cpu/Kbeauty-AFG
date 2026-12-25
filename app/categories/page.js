@@ -1,8 +1,8 @@
 import CategoriesClient from "./CategoriesClient";
 
 export const metadata = {
-  title: "دسته‌بندی محصولات | Categories",
-  description: "دسته‌بندی محصولات اورجینال کره‌ای: شوینده، تونر، سرم، کرم، ضدآفتاب، ماسک، مراقبت مو و بدن.",
+  title: "دسته‌بندی محصولات کوریایی: سرم، کرم، ضدآفتاب و شوینده",
+  description: "دسته‌بندی محصولات اورجینال کره‌ای: شوینده، تونر، سرم، کرم، ضدآفتاب، مراقبت مو و بدن.",
   alternates: { canonical: "/categories/" },
 };
 
