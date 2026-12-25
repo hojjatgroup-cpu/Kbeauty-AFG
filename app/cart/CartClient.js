@@ -7,21 +7,11 @@ import { useLang } from "@/components/LangProvider";
 import ProductImage from "@/components/ProductImage";
 import SectionTitle from "@/components/SectionTitle";
 import ProvinceSelect from "@/components/ProvinceSelect";
-import { getProduct, formatPrice, hasPrice, num } from "@/lib/products";
+import { getProduct, formatPrice, num } from "@/lib/products";
 import { pf } from "@/lib/i18n";
-import provinces from "@/data/provinces.json";
-import shipping from "@/data/shipping.json";
+import { MAX_QTY, deliveryOptions, orderText, orderTotals, totalText } from "@/lib/order";
 import site from "@/data/site.json";
 import { checkCoupon, savedCoupon, saveCoupon, clearCoupon, markOrderDone, cleanCode } from "@/lib/promo";
-
-const zone = (id) => shipping.zones.find((z) => z.id === id);
-
-function makeOrderId() {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, "0");
-  const rand = Math.random().toString(36).slice(2, 6).toUpperCase();
-  return `KB-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${rand}`;
-}
 
 export default function CartClient() {
   const { items, setQty, remove, clear, loaded } = useCart();
@@ -48,11 +38,12 @@ export default function CartClient() {
   const [tried, setTried] = useState(false);
   const [sending, setSending] = useState(false);
   const [failed, setFailed] = useState(false);
-  const [done, setDone] = useState(null); // { id, text }
+  const [done, setDone] = useState(null); // { id }
   const [codeInput, setCodeInput] = useState("");
   const [coupon, setCoupon] = useState(null); // { code, percent }
   const [codeMsg, setCodeMsg] = useState("");
   const [failWhy, setFailWhy] = useState("");
+  const [notice, setNotice] = useState(""); // why the shop refused the order
 
   // a code saved from the welcome popup is applied automatically
   useEffect(() => {
@@ -100,23 +91,13 @@ export default function CartClient() {
     );
   }
 
-  const allPriced = rows.every((r) => hasPrice(r.product.price));
-  const subtotal = rows.reduce((s, r) => s + (Number(r.product.price) || 0) * r.qty, 0);
   const count = rows.reduce((s, r) => s + r.qty, 0);
 
-  // Delivery options: two Kabul zones, then the other provinces
-  const others = provinces.filter((p) => p.en !== "Kabul");
-  const provFee = zone("province").fee;
-  const options = [
-    ...shipping.zones
-      .filter((z) => z.id !== "province")
-      .map((z) => ({ value: z.id, label: z[lang] || z.en, note: formatPrice(z.fee, lang), fee: z.fee, time: z.time })),
-    ...others.map((p) => ({ value: p.en, label: p[lang] || p.en, note: formatPrice(provFee, lang), fee: provFee, time: "province" })),
-  ];
+  const options = deliveryOptions(lang);
   const chosen = options.find((o) => o.value === form.province);
-  const shipFee = chosen ? chosen.fee : 0;
-  const discount = coupon ? Math.round((subtotal * coupon.percent) / 100) : 0; // products only, not delivery
-  const total = subtotal - discount + shipFee;
+  const totals = orderTotals(rows, coupon ? coupon.percent : 0, chosen ? chosen.fee : 0);
+  const { subtotal, discount, shipFee } = totals;
+  const fmtTotal = totalText(totals, lang);
 
   const applyCode = () => {
     const r = checkCoupon(codeInput);
@@ -135,7 +116,6 @@ export default function CartClient() {
     setCodeMsg("");
     clearCoupon();
   };
-  const fmtTotal = allPriced ? formatPrice(total, lang) : t("cart.totalLater");
 
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const missing = {
@@ -147,112 +127,54 @@ export default function CartClient() {
   const valid = !Object.values(missing).some(Boolean);
   const err = (k) => (tried && missing[k] ? "field field-error" : "field");
 
-  const itemLines = rows.map(
-    (r, i) =>
-      `${num(i + 1, lang)}. ${pf(r.product, "name", lang)} (${pf(r.product, "size", lang)}) × ${num(r.qty, lang)} — ${formatPrice(
-        Number(r.product.price) * r.qty,
-        lang
-      )}`
-  );
-
-  const buildText = (id) =>
-    [
-      `${t("cart.orderId")}: ${id}`,
-      "",
-      ...itemLines,
-      "",
-      `${t("cart.subtotal")}: ${formatPrice(subtotal, lang)}`,
-      coupon ? `${t("cart.discount")} (${coupon.code} — ${coupon.percent}%): −${formatPrice(discount, lang)}` : "",
-      `${t("cart.shipping")}: ${formatPrice(shipFee, lang)}`,
-      `${t("cart.total")}: ${fmtTotal}`,
-      "",
-      `${t("cart.name")}: ${form.name}`,
-      `${t("cart.phone")}: ${form.phone}`,
-      `${t("cart.province")}: ${chosen ? chosen.label : ""}`,
-      `${t("cart.address")}: ${form.address}`,
-      form.email ? `${t("cart.email")}: ${form.email}` : "",
-    ]
-      .filter((l, i, a) => !(l === "" && a[i - 1] === ""))
-      .join("\n");
-
   const submit = async () => {
     setTried(true);
     if (!valid || sending) return;
     setSending(true);
     setFailed(false);
-    // first-order code: check this phone number on the server
-    if (coupon && coupon.first) {
-      try {
-        const r = await fetch("/api/coupon", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ phone: form.phone, action: "check" }),
-        }).then((x) => x.json());
-        if (r && r.reason === "used") {
-          setCoupon(null);
-          clearCoupon();
-          setCodeMsg(t("cart.couponUsedPhone"));
-          setSending(false);
-          return;
-        }
-      } catch {}
-    }
-    const id = makeOrderId();
-    const text = buildText(id);
+    setNotice("");
+    const email = form.email.trim();
+    const text = orderText({ rows, totals, coupon, customer: { ...form, email, province: chosen.label }, lang });
     try {
-      const email = form.email.trim();
-      const payload = {
-        _subject: `سفارش جدید ${id} — K Beauty AFG`,
-        _template: "table",
-        _captcha: "false",
-        order_id: id,
-        name: form.name,
-        phone: form.phone,
-        province: chosen.label,
-        province_key: form.province,
-        address: form.address,
-        items: itemLines.join("\n"),
-        subtotal: formatPrice(subtotal, lang),
-        coupon: coupon ? `${coupon.code} (${coupon.percent}%)` : "-",
-        discount: coupon ? `-${formatPrice(discount, lang)}` : "-",
-        shipping: formatPrice(shipFee, lang),
-        total: fmtTotal,
-        language: lang,
-      };
-      // If the customer gave an email, FormSubmit sends them a confirmation copy
-      if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-        payload.email = email;
-        payload._autoresponse = [
-          t("cart.mailHello", { name: form.name }),
-          t("cart.mailGot"),
-          "",
-          text,
-          "",
-          t("cart.mailWait"),
-          "K Beauty AFG — instagram.com/" + site.instagram,
-        ].join("\n");
-      }
       const res = await fetch("/api/order", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
+        body: JSON.stringify({
+          lines: rows.map((r) => ({ slug: r.product.slug, qty: r.qty })),
+          coupon: coupon ? coupon.code : "",
+          expected_total: totals.total,
+          name: form.name,
+          phone: form.phone,
+          province_key: form.province,
+          address: form.address,
+          email,
+          language: lang,
+        }),
       });
       const raw = await res.text().catch(() => "");
       let data = {};
       try { data = JSON.parse(raw); } catch {}
+      if (data.reason === "coupon_used" || data.reason === "coupon") {
+        setCoupon(null);
+        clearCoupon();
+        setCodeMsg(t(data.reason === "coupon" ? "cart.couponExpired" : "cart.couponUsedPhone"));
+        return;
+      }
+      if (data.reason === "soldout") {
+        const p = getProduct(data.slug);
+        setNotice(t("cart.soldout", { name: p ? pf(p, "name", lang) : "" }));
+        return;
+      }
+      if (data.reason === "changed" || data.reason === "limit") {
+        setNotice(t(`cart.${data.reason}`));
+        return;
+      }
       if (!res.ok || String(data.success) !== "true")
         throw new Error(res.status + " " + (data.message || raw.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160)));
       clear();
       if (coupon) clearCoupon();
-      if (coupon && coupon.first) {
-        markOrderDone();
-        fetch("/api/coupon", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ phone: form.phone, action: "use", order: id }),
-        }).catch(() => {});
-      }
-      setDone({ id, text });
+      if (coupon && coupon.first) markOrderDone();
+      setDone({ id: data.order_id });
       setStep("done");
       window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (e) {
@@ -289,7 +211,7 @@ export default function CartClient() {
                 <div className="muted small">{formatPrice(r.product.price, lang)}</div>
                 <div className="cart-row">
                   <div className="qty">
-                    <button onClick={() => setQty(r.slug, r.qty + 1)} aria-label="+">
+                    <button onClick={() => setQty(r.slug, Math.min(MAX_QTY, r.qty + 1))} aria-label="+">
                       +
                     </button>
                     <span>{num(r.qty, lang)}</span>
@@ -421,6 +343,7 @@ export default function CartClient() {
           </div>
 
           {tried && !valid && <p className="form-error">{t("cart.fill")}</p>}
+          {notice && <p className="form-error" role="alert">{notice}</p>}
 
           <button className="btn btn-ink btn-block" onClick={submit} disabled={sending}>
             {sending ? t("cart.sending") : t("cart.order")}

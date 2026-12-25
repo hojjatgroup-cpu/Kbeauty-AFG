@@ -1,5 +1,5 @@
 import { Suspense } from "react";
-import ShopClient, { ShopHeading } from "./ShopClient";
+import ShopClient, { ShopHeading, ShopList } from "./ShopClient";
 
 export const metadata = {
   title: "محصولات | Products",
@@ -12,7 +12,7 @@ export default function ShopPage() {
   return (
     <div className="container page">
       <ShopHeading />
-      <Suspense fallback={null}>
+      <Suspense fallback={<ShopList />}>
         <ShopClient />
       </Suspense>
     </div>

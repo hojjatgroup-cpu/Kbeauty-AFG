@@ -1,13 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 
-// Loading screen with the spinning star.
-// On the home page it waits for the background video to be ready (max 4 seconds);
-// on other pages it hides as soon as the fonts are ready.
+// Loading screen with the spinning star. Hides as soon as the fonts are ready (max 1.5 seconds).
+// On a slow connection the CSS (.splash) hides it even before this script has loaded.
 export default function Splash() {
-  const pathname = usePathname();
   const [state, setState] = useState("show"); // show -> hide -> gone
 
   useEffect(() => {
@@ -18,26 +15,14 @@ export default function Splash() {
       setState("hide");
       setTimeout(() => setState("gone"), 600);
     };
-    const isHome = pathname === "/" || pathname === "";
-    const timers = [];
-    if (isHome) {
-      window.addEventListener("hero-video-ready", finish, { once: true });
-      timers.push(setTimeout(finish, 4000));
-    } else {
-      timers.push(
-        setTimeout(() => {
-          if (document.fonts && document.fonts.ready) document.fonts.ready.then(finish, finish);
-          else finish();
-        }, 400)
-      );
-      timers.push(setTimeout(finish, 1500));
-    }
-    return () => {
-      timers.forEach(clearTimeout);
-      window.removeEventListener("hero-video-ready", finish);
-    };
-    // only on first load
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    const timers = [
+      setTimeout(() => {
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(finish, finish);
+        else finish();
+      }, 400),
+      setTimeout(finish, 1500),
+    ];
+    return () => timers.forEach(clearTimeout);
   }, []);
 
   if (state === "gone") return null;

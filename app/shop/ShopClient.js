@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useSearchParams } from "next/navigation";
 import ProductCard from "@/components/ProductCard";
 import SectionTitle from "@/components/SectionTitle";
@@ -35,23 +35,32 @@ export function ShopHeading() {
   );
 }
 
+// The filters written in the address: /shop/?type=serum&brand=anua …
+function readFilters(params) {
+  const skin = params.get("skin"), type = params.get("type"), brand = params.get("brand");
+  return {
+    skin: SKIN_TYPES[skin] ? skin : "all",
+    type: PRODUCT_TYPES[type] ? type : "all",
+    brand: brands.some((x) => x.slug === brand) ? brand : "all",
+    q: params.get("q") || "",
+  };
+}
+
+const NO_FILTERS = { skin: "all", type: "all", brand: "all", q: "" };
+
 export default function ShopClient() {
   const params = useSearchParams();
-  const { t, lang, skins, types } = useLang();
-  const [skin, setSkin] = useState("all");
-  const [type, setType] = useState("all");
-  const [q, setQ] = useState("");
-  const [brand, setBrand] = useState("all");
+  // a new address (e.g. a category link in the menu) starts the list again with its filters
+  return <ShopList key={params.toString()} initial={readFilters(params)} />;
+}
 
-  useEffect(() => {
-    const s = params.get("skin");
-    const ty = params.get("type");
-    setSkin(SKIN_TYPES[s] ? s : "all");
-    setType(PRODUCT_TYPES[ty] ? ty : "all");
-    setQ(params.get("q") || "");
-    const b = params.get("brand");
-    setBrand(brands.some((x) => x.slug === b) ? b : "all");
-  }, [params]);
+// With no filters this is also what the static page contains, so search engines see every product.
+export function ShopList({ initial = NO_FILTERS }) {
+  const { t, lang, skins, types } = useLang();
+  const [skin, setSkin] = useState(initial.skin);
+  const [type, setType] = useState(initial.type);
+  const [brand, setBrand] = useState(initial.brand);
+  const [q, setQ] = useState(initial.q);
 
   const products = getAllProducts().filter(
     (p) =>
